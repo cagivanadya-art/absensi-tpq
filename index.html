@@ -20,6 +20,8 @@
             --pink-soft: #fce7f3;
             --pink-border: #f9a8d4;
             --pink-text: #831843;
+            --pill-bg: #f3e8ee;
+            --dark-pill: #24121b;
         }
 
         body {
@@ -31,7 +33,95 @@
         .card {
             background-color: var(--pink-card);
             border: 1px solid var(--pink-soft);
-            border-radius: 16px;
+            border-radius: 18px;
+        }
+
+        .auth-shell {
+            max-width: 430px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--pink-soft);
+            background-color: #ffffff;
+        }
+
+        .auth-hero {
+            background: linear-gradient(135deg, var(--pink-primary) 0%, #ec4899 100%);
+            color: #ffffff;
+            padding: 20px 22px 28px;
+        }
+
+        .auth-sheet {
+            background-color: #ffffff;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            margin-top: -14px;
+            padding: 22px;
+        }
+
+        .pill-input {
+            background-color: var(--pill-bg);
+            border: 1px solid transparent;
+            border-radius: 999px;
+            min-height: 44px;
+            padding-left: 16px;
+            padding-right: 16px;
+            font-size: 0.92rem;
+            color: #3b1c2a;
+        }
+
+        .pill-input:focus {
+            background-color: #ffffff;
+            border-color: var(--pink-border);
+            box-shadow: 0 0 0 0.22rem rgba(214, 51, 132, 0.16);
+        }
+
+        .btn-dark-pill {
+            background-color: var(--dark-pill);
+            border-color: var(--dark-pill);
+            color: #ffffff;
+            border-radius: 999px;
+            min-height: 44px;
+            font-weight: 600;
+        }
+
+        .btn-dark-pill:hover, .btn-dark-pill:focus {
+            background-color: #3b1c2a;
+            border-color: #3b1c2a;
+            color: #ffffff;
+        }
+
+        .btn-light-pill {
+            background-color: #ffffff;
+            border: 1px solid var(--pink-border);
+            color: var(--pink-text);
+            border-radius: 999px;
+            min-height: 44px;
+            font-weight: 600;
+        }
+
+        .btn-light-pill:hover {
+            background-color: var(--pink-soft);
+            color: var(--pink-text);
+        }
+
+        .social-row-btn {
+            background-color: #ffffff;
+            border: 1px solid var(--pink-soft);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            color: #3b1c2a;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.06);
+        }
+
+        .social-row-btn:hover {
+            background-color: var(--pink-bg);
+            border-color: var(--pink-border);
         }
 
         .btn {
@@ -51,18 +141,6 @@
             min-height: 44px;
             border-radius: 10px;
             font-size: 1rem;
-        }
-
-        .input-group .form-control {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-
-        .input-group .btn {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-            padding-left: 14px;
-            padding-right: 14px;
         }
 
         .btn-pink {
@@ -175,9 +253,23 @@
                 padding: 0.95rem !important;
             }
 
+            .auth-shell {
+                border-radius: 22px;
+            }
+
+            .auth-sheet {
+                padding: 18px 16px;
+            }
+
             .btn {
                 min-height: 38px;
                 border-radius: 9px;
+                font-size: 0.86rem;
+            }
+
+            .btn-dark-pill, .btn-light-pill, .pill-input {
+                min-height: 40px;
+                border-radius: 999px;
                 font-size: 0.86rem;
             }
 
@@ -301,68 +393,150 @@
 
 <div class="container py-3 py-md-4" style="max-width: 920px;">
 
-    <!-- HALAMAN LOGIN AWAL -->
-    <div id="loginSection" class="card shadow-sm mx-auto mt-2 mt-md-4" style="max-width: 440px;">
-        <div class="card-body p-4">
-            <div class="text-center mb-4">
+    <!-- HALAMAN LOGIN AWAL (LAYOUT MENGADAPTASI REFERENSI) -->
+    <div id="loginSection" class="auth-shell shadow-sm mx-auto mt-1 mt-md-3">
+
+        <!-- LAYAR 1: WELCOME CARD -->
+        <div id="authWelcomeView">
+            <div class="text-center px-4 pt-4 pb-3">
                 <span class="badge badge-pink px-3 py-2 mb-2">Jadwal Aktif: Senin – Kamis</span>
-                <h4 class="fw-bold mb-1 app-title">Absensi Guru Mengajar TPQ Al Muhajirin</h4>
-                <p class="text-muted small mb-0">Masuk pakai email pribadi atau username & password</p>
+                <div class="mx-auto my-2 d-flex align-items-center justify-content-center rounded-4" style="width: 64px; height: 64px; background-color: var(--pink-soft); color: var(--pink-primary); font-weight: 800; font-size: 1.35rem; border: 1px solid var(--pink-border);">
+                    TPQ
+                </div>
+                <h5 class="fw-bold mb-0 mt-2">TPQ Al Muhajirin</h5>
+                <div class="text-muted small">Sistem Absensi Guru Mengajar</div>
             </div>
 
-            <div id="loginAlert"></div>
-
-            <!-- Login Cepat Pakai Email Pribadi (Tanpa Username/Password) -->
-            <form id="formLoginEmail" class="mb-3 pb-3 border-bottom" style="border-color: var(--pink-soft) !important;">
-                <label class="form-label fw-semibold">Masuk dengan Email Pribadi</label>
-                <div class="mb-2">
-                    <input type="email" id="loginEmailPribadi" class="form-control" placeholder="Masukkan email pribadi kamu" autocomplete="email" oninput="cekEmailOtomatis()" required>
+            <div class="p-4 pt-3 rounded-top-4" style="background-color: var(--pink-primary); color: #ffffff;">
+                <h4 class="fw-bold mb-1 app-title">Assalamu'alaikum</h4>
+                <p class="small mb-4" style="color: rgba(255,255,255,0.92);">
+                    Catat kehadiran mengajar harian Senin – Kamis dengan cepat dan rapi.
+                </p>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button type="button" class="btn btn-dark-pill w-100" onclick="tampilAuthView('login')">
+                            Masuk
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="button" class="btn btn-light-pill w-100" onclick="tampilAuthView('register')">
+                            Buat Akun
+                        </button>
+                    </div>
                 </div>
+                <button type="button" id="btnInstallLoginWelcome" class="btn btn-light-pill w-100 mt-2 d-none" onclick="installPWA()">
+                    Install Aplikasi di Perangkat
+                </button>
+            </div>
+        </div>
 
-                <div id="opsiEmailBaru" class="p-2 rounded-3 mb-2 d-none" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
-                    <div class="small fw-semibold mb-1" style="color: var(--pink-text);">Email baru terdeteksi — lengkapi profil:</div>
-                    <div class="row g-2">
+        <!-- LAYAR 2: FORM MASUK -->
+        <div id="authLoginView" class="d-none">
+            <div class="auth-hero">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-sm text-white fw-semibold px-2" style="min-height: 32px; background: rgba(255,255,255,0.18); border-radius: 999px;" onclick="tampilAuthView('welcome')">
+                        &larr; Kembali
+                    </button>
+                    <button type="button" class="btn btn-link text-white text-decoration-none fw-semibold small p-0" style="min-height: auto;" onclick="tampilAuthView('register')">
+                        Buat Akun
+                    </button>
+                </div>
+                <h4 class="fw-bold mb-1 app-title">Masuk Akun</h4>
+                <p class="small mb-0" style="color: rgba(255,255,255,0.9);">
+                    Masuk pakai username atau email pribadi pengajar TPQ Al Muhajirin.
+                </p>
+            </div>
+
+            <div class="auth-sheet">
+                <div id="loginAlert"></div>
+
+                <form id="formLogin">
+                    <div class="mb-2">
+                        <input type="text" id="loginUsername" class="form-control pill-input" placeholder="Username atau Email" autocomplete="username" required>
+                    </div>
+
+                    <div class="mb-2">
+                        <div class="position-relative">
+                            <input type="password" id="loginPin" class="form-control pill-input pe-5" placeholder="Password" autocomplete="current-password" required>
+                            <button type="button" class="btn btn-link link-pink position-absolute end-0 top-50 translate-middle-y me-2 small" style="min-height: auto; font-size: 0.78rem;" id="togglePinBtn" onclick="togglePinVisibility()">
+                                Lihat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mb-3">
+                        <button type="button" class="btn btn-link link-pink p-0 small" style="min-height: auto; font-size: 0.78rem;" onclick="bukaModalLupaPassword()">
+                            Lupa Password?
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark-pill w-100 mb-3">Masuk</button>
+                </form>
+
+                <!-- Opsi Masuk Cepat Email Pribadi (Layout Kartu Baris Seperti Referensi) -->
+                <div class="pt-2 border-top" style="border-color: var(--pink-soft) !important;">
+                    <div class="text-center small text-muted mb-2">Atau masuk cepat dengan email</div>
+                    <div class="input-group mb-2">
+                        <input type="email" id="loginEmailCepat" class="form-control" style="min-height: 38px; font-size: 0.85rem; border-radius: 12px 0 0 12px;" placeholder="nama@email.com">
+                        <button type="button" class="btn btn-pink btn-sm fw-semibold px-3" style="border-radius: 0 12px 12px 0;" onclick="masukCepatEmail()">
+                            Masuk Email
+                        </button>
+                    </div>
+                    <button type="button" class="social-row-btn" onclick="fokusEmailCepat()">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 24px; height: 24px; background-color: var(--pink-soft); color: var(--pink-primary); font-size: 0.8rem;">@</span>
+                            <span>Lanjutkan dengan Email Pribadi</span>
+                        </span>
+                        <span style="color: var(--pink-primary);">&rarr;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAYAR 3: BUAT AKUN BARU (USTADZAH / PENGAJAR) -->
+        <div id="authRegisterView" class="d-none">
+            <div class="auth-hero">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-sm text-white fw-semibold px-2" style="min-height: 32px; background: rgba(255,255,255,0.18); border-radius: 999px;" onclick="tampilAuthView('welcome')">
+                        &larr; Kembali
+                    </button>
+                    <button type="button" class="btn btn-link text-white text-decoration-none fw-semibold small p-0" style="min-height: auto;" onclick="tampilAuthView('login')">
+                        Sudah Punya Akun?
+                    </button>
+                </div>
+                <h4 class="fw-bold mb-1 app-title">Buat Akun Baru</h4>
+                <p class="small mb-0" style="color: rgba(255,255,255,0.9);">
+                    Daftarkan akun ustadzah atau pengajar baru untuk akses absensi.
+                </p>
+            </div>
+
+            <div class="auth-sheet">
+                <div id="registerAlert"></div>
+
+                <form id="formDaftarMandiri">
+                    <div class="mb-2">
+                        <input type="text" id="regNama" class="form-control pill-input" placeholder="Nama Ustadzah / Pengajar (mis. Ustadzah Rani)" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" id="regUsername" class="form-control pill-input" placeholder="Username (huruf kecil, mis. rani)" required>
+                    </div>
+                    <div class="mb-2">
+                        <input type="email" id="regEmail" class="form-control pill-input" placeholder="Email Pribadi (opsional, untuk login cepat)">
+                    </div>
+                    <div class="row g-2 mb-3">
                         <div class="col-7">
-                            <input type="text" id="emailBaruNama" class="form-control" style="min-height: 36px; font-size: 0.85rem;" placeholder="Nama (mis. Ustadzah Rani)">
+                            <input type="password" id="regPassword" class="form-control pill-input" placeholder="Password (min. 3 kar.)" minlength="3" required>
                         </div>
                         <div class="col-5">
-                            <select id="emailBaruRole" class="form-select" style="min-height: 36px; font-size: 0.85rem;">
+                            <select id="regRole" class="form-select pill-input">
                                 <option value="user">Guru</option>
                                 <option value="admin">Admin</option>
                             </select>
                         </div>
                     </div>
-                </div>
-
-                <button type="submit" class="btn btn-pink w-100 fw-semibold">Masuk dengan Email</button>
-            </form>
-
-            <!-- Login Alternatif Pakai Username & Password -->
-            <form id="formLogin">
-                <div class="mb-2">
-                    <label class="form-label small fw-semibold">Username</label>
-                    <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username" autocomplete="username" required>
-                </div>
-
-                <div class="mb-2">
-                    <label class="form-label small fw-semibold">Password</label>
-                    <div class="input-group">
-                        <input type="password" id="loginPin" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
-                        <button type="button" class="btn btn-outline-pink fw-semibold" id="togglePinBtn" onclick="togglePinVisibility()">Lihat</button>
-                    </div>
-                </div>
-
-                <div class="d-flex justify-content-end mb-3">
-                    <button type="button" class="btn btn-link link-pink p-0 small" style="min-height: auto;" onclick="bukaModalLupaPassword()">
-                        Lupa password?
-                    </button>
-                </div>
-
-                <button type="submit" class="btn btn-outline-pink w-100 fw-semibold mb-2">Masuk Username & Password</button>
-                <button type="button" id="btnInstallLogin" class="btn btn-outline-pink w-100 fw-semibold d-none" onclick="installPWA()">
-                    Install Aplikasi di Perangkat
-                </button>
-            </form>
+                    <button type="submit" class="btn btn-dark-pill w-100">Daftar &amp; Masuk</button>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -393,7 +567,7 @@
             <!-- Tombol Menu Admin (Laptop & HP) -->
             <div id="adminQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
                 <button type="button" id="btnAdminKehadiran" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('kehadiran')">Daftar Kehadiran</button>
-                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Akun & Password</button>
+                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Akun &amp; Password</button>
                 <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setFilterBulanIni()">Bulan Ini</button>
             </div>
         </div>
@@ -637,7 +811,7 @@
             <!-- Sub-menu Admin 2: Buat Akun Baru & Kelola Password -->
             <div id="subAdminPassword" class="card shadow-sm overflow-hidden d-none">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-3 px-md-4">
-                    <span class="fw-bold">Buat Akun Baru & Kelola Password</span>
+                    <span class="fw-bold">Buat Akun Baru &amp; Kelola Password</span>
                     <span class="badge badge-pink">Khusus Admin</span>
                 </div>
                 <div class="card-body p-3 p-md-4">
@@ -717,7 +891,7 @@
             </div>
             <div class="modal-body p-4">
                 <p class="small text-muted mb-3">
-                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Kelola Akun & Password</b> atau langsung masuk pakai <b>Email Pribadi</b>.
+                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Kelola Akun &amp; Password</b> atau masuk cepat pakai <b>Email Pribadi</b>.
                 </p>
                 <div class="p-3 rounded-3 mb-3" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
                     <div class="small fw-semibold mb-2">Reset Darurat Password Admin (Ervi)</div>
@@ -755,7 +929,7 @@
                 <div class="modal-body p-4">
                     <input type="hidden" id="editId">
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold text-muted mb-1">Guru & Tanggal</label>
+                        <label class="form-label small fw-semibold text-muted mb-1">Guru &amp; Tanggal</label>
                         <div class="fw-semibold" id="editInfoGuruTanggal"></div>
                     </div>
                     <div class="mb-3">
@@ -818,6 +992,19 @@
     let lupaPasswordModalInstance = null;
     let deferredInstallPrompt = null;
 
+    function tampilAuthView(view) {
+        document.getElementById("authWelcomeView").classList.toggle("d-none", view !== "welcome");
+        document.getElementById("authLoginView").classList.toggle("d-none", view !== "login");
+        document.getElementById("authRegisterView").classList.toggle("d-none", view !== "register");
+        document.getElementById("loginAlert").innerHTML = "";
+        document.getElementById("registerAlert").innerHTML = "";
+    }
+
+    function fokusEmailCepat() {
+        const el = document.getElementById("loginEmailCepat");
+        if (el) el.focus();
+    }
+
     function getExtraAccounts() {
         return JSON.parse(localStorage.getItem(EXTRA_ACCOUNTS_KEY)) || {};
     }
@@ -857,28 +1044,103 @@
         return null;
     }
 
-    function cekEmailOtomatis() {
-        const emailVal = document.getElementById("loginEmailPribadi").value.trim().toLowerCase();
-        const boxBaru = document.getElementById("opsiEmailBaru");
-        if (!boxBaru) return;
-
+    function masukCepatEmail() {
+        const emailVal = document.getElementById("loginEmailCepat").value.trim().toLowerCase();
         if (!emailVal || !emailVal.includes("@")) {
-            boxBaru.classList.add("d-none");
+            document.getElementById("loginAlert").innerHTML = `
+                <div class="alert alert-danger py-2 small">Masukkan alamat email pribadi yang valid.</div>
+            `;
             return;
         }
 
-        const existing = findAccountByEmail(emailVal);
-        if (existing) {
-            boxBaru.classList.add("d-none");
-        } else {
-            boxBaru.classList.remove("d-none");
+        let matched = findAccountByEmail(emailVal);
+        if (!matched) {
+            const prefix = emailVal.split("@")[0].replace(/[^a-z0-9]/gi, "").toLowerCase() || "pengajar";
+            const all = getAllAccounts();
+            let uname = prefix;
+            let counter = 1;
+            while (all[uname]) {
+                uname = `${prefix}${counter++}`;
+            }
+
+            const namaTampil = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+            const extra = getExtraAccounts();
+            extra[uname] = {
+                name: namaTampil,
+                role: "user",
+                pin: "1111",
+                isDefault: false
+            };
+            saveExtraAccounts(extra);
+
+            const emailMap = getEmailMap();
+            emailMap[uname] = emailVal;
+            saveEmailMap(emailMap);
+
+            matched = { username: uname, ...extra[uname] };
+            refreshAccountUI();
         }
+
+        const sesi = {
+            username: matched.username,
+            name: matched.name,
+            role: matched.role
+        };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
+        bukaAplikasi(sesi);
     }
+
+    document.getElementById("formDaftarMandiri").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const nama = document.getElementById("regNama").value.trim();
+        const rawUname = document.getElementById("regUsername").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+        const emailVal = document.getElementById("regEmail").value.trim().toLowerCase();
+        const pin = document.getElementById("regPassword").value.trim();
+        const role = document.getElementById("regRole").value === "admin" ? "admin" : "user";
+        const alertEl = document.getElementById("registerAlert");
+
+        if (!nama || !rawUname || pin.length < 3) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Lengkapi nama, username, dan password (minimal 3 karakter).</div>`;
+            return;
+        }
+
+        const all = getAllAccounts();
+        if (all[rawUname]) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Username <code>${rawUname}</code> sudah terdaftar.</div>`;
+            return;
+        }
+
+        const extra = getExtraAccounts();
+        extra[rawUname] = {
+            name: nama,
+            role,
+            pin,
+            isDefault: false
+        };
+        saveExtraAccounts(extra);
+
+        if (emailVal) {
+            const emailMap = getEmailMap();
+            emailMap[rawUname] = emailVal;
+            saveEmailMap(emailMap);
+        }
+
+        refreshAccountUI();
+        document.getElementById("formDaftarMandiri").reset();
+
+        const sesi = {
+            username: rawUname,
+            name: nama,
+            role
+        };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
+        bukaAplikasi(sesi);
+    });
 
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
-        document.getElementById("btnInstallLogin")?.classList.remove("d-none");
+        document.getElementById("btnInstallLoginWelcome")?.classList.remove("d-none");
         document.getElementById("btnInstallApp")?.classList.remove("d-none");
     });
 
@@ -887,13 +1149,13 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        document.getElementById("btnInstallLogin")?.classList.add("d-none");
+        document.getElementById("btnInstallLoginWelcome")?.classList.add("d-none");
         document.getElementById("btnInstallApp")?.classList.add("d-none");
     }
 
     window.addEventListener("appinstalled", () => {
         deferredInstallPrompt = null;
-        document.getElementById("btnInstallLogin")?.classList.add("d-none");
+        document.getElementById("btnInstallLoginWelcome")?.classList.add("d-none");
         document.getElementById("btnInstallApp")?.classList.add("d-none");
     });
 
@@ -938,52 +1200,6 @@
             renderAdmin();
         }
     }
-
-    document.getElementById("formLoginEmail").addEventListener("submit", function(e) {
-        e.preventDefault();
-        const emailVal = document.getElementById("loginEmailPribadi").value.trim().toLowerCase();
-        if (!emailVal) return;
-
-        let matched = findAccountByEmail(emailVal);
-
-        if (!matched) {
-            const namaInput = document.getElementById("emailBaruNama").value.trim();
-            const roleInput = document.getElementById("emailBaruRole").value === "admin" ? "admin" : "user";
-            const prefix = emailVal.split("@")[0].replace(/[^a-z0-9]/gi, "").toLowerCase() || "pengguna";
-            const all = getAllAccounts();
-            let uname = prefix;
-            let counter = 1;
-            while (all[uname]) {
-                uname = `${prefix}${counter++}`;
-            }
-
-            const namaTampil = namaInput || emailVal.split("@")[0];
-            const extra = getExtraAccounts();
-            extra[uname] = {
-                name: namaTampil,
-                role: roleInput,
-                pin: "1111",
-                isDefault: false
-            };
-            saveExtraAccounts(extra);
-
-            const emailMap = getEmailMap();
-            emailMap[uname] = emailVal;
-            saveEmailMap(emailMap);
-
-            matched = { username: uname, ...extra[uname] };
-            refreshAccountUI();
-        }
-
-        const sesi = {
-            username: matched.username,
-            name: matched.name,
-            role: matched.role,
-            loginMethod: "email"
-        };
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
-        bukaAplikasi(sesi);
-    });
 
     document.getElementById("formBuatAkun").addEventListener("submit", function(e) {
         e.preventDefault();
@@ -1204,19 +1420,26 @@
 
     document.getElementById("formLogin").addEventListener("submit", function(e) {
         e.preventDefault();
-        const uname = document.getElementById("loginUsername").value.trim().toLowerCase();
+        const rawInput = document.getElementById("loginUsername").value.trim().toLowerCase();
         const pinInput = document.getElementById("loginPin").value.trim();
+
+        let uname = rawInput;
+        if (rawInput.includes("@")) {
+            const byEmail = findAccountByEmail(rawInput);
+            if (byEmail) uname = byEmail.username;
+        }
+
         const akun = getAllAccounts()[uname];
         const passwordAktif = getActivePassword(uname);
 
         if (!akun || pinInput !== passwordAktif) {
             document.getElementById("loginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Username atau password tidak sesuai.</div>
+                <div class="alert alert-danger py-2 small">Username/email atau password tidak sesuai.</div>
             `;
             return;
         }
 
-        const sesi = { username: uname, name: akun.name, role: akun.role, loginMethod: "password" };
+        const sesi = { username: uname, name: akun.name, role: akun.role };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
         bukaAplikasi(sesi);
     });
@@ -1227,6 +1450,7 @@
         document.getElementById("loginSection").classList.add("d-none");
         document.getElementById("appSection").classList.remove("d-none");
 
+        // Tampilkan Nama Ustadzah / Pengajar saja di beranda (bukan email)
         const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
         document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}`;
 
@@ -1257,6 +1481,7 @@
         document.getElementById("loginPin").value = "";
         document.getElementById("loginPin").type = "password";
         document.getElementById("togglePinBtn").textContent = "Lihat";
+        tampilAuthView("welcome");
         document.getElementById("appSection").classList.add("d-none");
         document.getElementById("loginSection").classList.remove("d-none");
     }
