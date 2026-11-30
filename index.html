@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Guru TPQ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #fff5f8;
+            --pink-card: #ffffff;
+            --pink-primary: #d63384;
+            --pink-primary-hover: #b8256e;
+            --pink-soft: #fce7f3;
+            --pink-border: #f9a8d4;
+            --pink-text: #831843;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            color: #3b1c2a;
+            font-size: 0.96rem;
+        }
+
+        .card {
+            background-color: var(--pink-card);
+            border: 1px solid var(--pink-soft);
+            border-radius: 16px;
+        }
+
+        .btn {
+            min-height: 44px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            border-radius: 8px;
+        }
+
+        .form-control, .form-select {
+            min-height: 44px;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .input-group .btn {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            padding-left: 14px;
+            padding-right: 14px;
+        }
+
+        .btn-pink {
+            background-color: var(--pink-primary);
+            border-color: var(--pink-primary);
+            color: #fff;
+        }
+
+        .btn-pink:hover, .btn-pink:focus {
+            background-color: var(--pink-primary-hover);
+            border-color: var(--pink-primary-hover);
+            color: #fff;
+        }
+
+        .btn-outline-pink {
+            border-color: var(--pink-primary);
+            color: var(--pink-primary);
+            background-color: #fff;
+        }
+
+        .btn-outline-pink:hover {
+            background-color: var(--pink-primary);
+            color: #fff;
+        }
+
+        .badge-pink {
+            background-color: var(--pink-soft);
+            color: var(--pink-text);
+            border: 1px solid var(--pink-border);
+            font-weight: 600;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--pink-border);
+            box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.18);
+        }
+
+        .table thead th {
+            background-color: var(--pink-soft);
+            color: var(--pink-text);
+            border-color: var(--pink-border);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .table td {
+            font-size: 0.9rem;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-guru {
+            background-color: var(--pink-soft);
+            color: var(--pink-text);
+            border: 1px solid var(--pink-border);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .card-body {
+                padding: 1.15rem !important;
+            }
+
+            h4.app-title {
+                font-size: 1.25rem;
+            }
+
+            h5.panel-title {
+                font-size: 1.08rem;
+            }
+
+            .quick-nav .btn {
+                flex: 1 1 calc(50% - 4px);
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-3 py-md-4" style="max-width: 920px;">
+
+    <!-- HALAMAN LOGIN AWAL -->
+    <div id="loginSection" class="card shadow-sm mx-auto mt-2 mt-md-4" style="max-width: 440px;">
+        <div class="card-body p-4">
+            <div class="text-center mb-4">
+                <span class="badge badge-pink px-3 py-2 mb-2">Jadwal Aktif: Senin – Kamis</span>
+                <h4 class="fw-bold mb-1 app-title">Absensi Guru Mengajar TPQ</h4>
+                <p class="text-muted small mb-0">Masuk menggunakan username dan password</p>
+            </div>
+
+            <div id="loginAlert"></div>
+
+            <form id="formLogin">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Username</label>
+                    <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input type="password" id="loginPin" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
+                        <button type="button" class="btn btn-outline-pink fw-semibold" id="togglePinBtn" onclick="togglePinVisibility()">Lihat</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-pink w-100 fw-semibold">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- APLIKASI UTAMA (SETELAH LOGIN) -->
+    <div id="appSection" class="d-none">
+        <div class="card shadow-sm p-3 mb-3 mb-md-4">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+                <div class="min-w-0">
+                    <h5 class="fw-bold mb-0 panel-title text-truncate">Absensi Guru Mengajar TPQ</h5>
+                    <small class="text-muted d-block text-truncate">
+                        Login sebagai: <span id="badgeUser" class="fw-semibold" style="color: var(--pink-primary);"></span>
+                    </small>
+                </div>
+                <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3 flex-shrink-0" onclick="logout()">Keluar</button>
+            </div>
+
+            <!-- Tombol Menu Guru (Laptop & HP) -->
+            <div id="guruQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
+                <button type="button" id="btnNavAbsen" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('absen')">Form Absen</button>
+                <button type="button" id="btnNavRiwayat" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('riwayat')">Riwayat Saya</button>
+                <button type="button" id="btnNavPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('password')">Ganti Password</button>
+                <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setTanggalHariIni()">Hari Ini</button>
+            </div>
+
+            <!-- Tombol Menu Admin (Laptop & HP) -->
+            <div id="adminQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
+                <button type="button" id="btnAdminKehadiran" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('kehadiran')">Daftar Kehadiran</button>
+                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Password</button>
+                <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setFilterBulanIni()">Bulan Ini</button>
+            </div>
+        </div>
+
+        <!-- PANEL GURU (ROLE: USER) -->
+        <div id="panelGuru" class="d-none">
+            <!-- Sub-menu 1: Form Absen -->
+            <div id="subGuruAbsen" class="card shadow-sm mx-auto" style="max-width: 560px;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                        <h5 class="fw-bold mb-0 panel-title">Form Absen Guru</h5>
+                        <span class="badge badge-pink flex-shrink-0">Senin – Kamis</span>
+                    </div>
+                    <p class="text-muted small mb-3">Silakan tandai kehadiran pada hari mengajar aktif.</p>
+
+                    <div id="alertBox"></div>
+
+                    <form id="formAbsen">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Guru</label>
+                            <input type="text" id="namaGuruTampil" class="form-control" style="background-color: #fdf2f8;" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tanggal Mengajar</label>
+                            <input type="date" id="tanggalAbsen" class="form-control" required>
+                            <div class="form-text" id="infoHari"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status Kehadiran</label>
+                            <select id="statusAbsen" class="form-select" required>
+                                <option value="Hadir">Hadir</option>
+                                <option value="Izin">Izin</option>
+                                <option value="Sakit">Sakit</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Catatan (Opsional)</label>
+                            <input type="text" id="catatanAbsen" class="form-control" placeholder="Contoh: Jilid 3 / Badal kelas">
+                        </div>
+
+                        <button type="submit" class="btn btn-pink w-100 fw-semibold">
+                            Tandai Kehadiran
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sub-menu 2: Riwayat Absensi Pribadi -->
+            <div id="subGuruRiwayat" class="card shadow-sm overflow-hidden d-none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-3 px-md-4">
+                    <span class="fw-bold">Riwayat Absensi Pribadi</span>
+                    <span class="badge badge-pink" id="badgeJumlahRiwayat">0 data</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Hari</th>
+                                <th>Status</th>
+                                <th>Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelRiwayatGuru"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-menu 3: Ganti Password Pribadi -->
+            <div id="subGuruPassword" class="card shadow-sm mx-auto d-none" style="max-width: 560px;">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
+                        <h5 class="fw-bold mb-0 panel-title">Ganti Password Pribadi</h5>
+                        <span class="badge badge-pink flex-shrink-0">Akun Saya</span>
+                    </div>
+                    <p class="text-muted small mb-3">Perbarui password login akun Anda sendiri.</p>
+
+                    <div id="guruPasswordAlert"></div>
+
+                    <form id="formGantiPasswordGuru">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password Saat Ini</label>
+                            <input type="password" id="passGuruLama" class="form-control" placeholder="Masukkan password lama" autocomplete="current-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password Baru</label>
+                            <input type="password" id="passGuruBaru" class="form-control" placeholder="Minimal 3 karakter" minlength="3" autocomplete="new-password" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Konfirmasi Password Baru</label>
+                            <input type="password" id="passGuruKonfirmasi" class="form-control" placeholder="Ulangi password baru" minlength="3" autocomplete="new-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-pink w-100 fw-semibold">
+                            Simpan Password Baru
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ADMIN (ROLE: ADMIN) -->
+        <div id="panelAdmin" class="d-none">
+            <!-- Sub-menu Admin 1: Daftar Tanggal Masuk Per Bulan -->
+            <div id="subAdminKehadiran">
+                <div class="card shadow-sm p-3 mb-3 mb-md-4">
+                    <div class="row g-2 g-md-3 align-items-end">
+                        <div class="col-6 col-md-3">
+                            <label class="form-label small fw-semibold mb-1">Bulan</label>
+                            <select id="filterBulan" class="form-select" onchange="renderAdmin()">
+                                <option value="01">Januari</option>
+                                <option value="02">Februari</option>
+                                <option value="03">Maret</option>
+                                <option value="04">April</option>
+                                <option value="05">Mei</option>
+                                <option value="06">Juni</option>
+                                <option value="07">Juli</option>
+                                <option value="08">Agustus</option>
+                                <option value="09">September</option>
+                                <option value="10">Oktober</option>
+                                <option value="11">November</option>
+                                <option value="12">Desember</option>
+                            </select>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label small fw-semibold mb-1">Tahun</label>
+                            <select id="filterTahun" class="form-select" onchange="renderAdmin()"></select>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Filter Nama Guru</label>
+                            <select id="filterGuruAdmin" class="form-select" onchange="renderAdmin()">
+                                <option value="">Semua Guru</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <button type="button" class="btn btn-pink w-100 fw-semibold" onclick="exportCSV()">
+                                Export Excel (CSV)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Cepat Siapa Saja yang Masuk Bulan Ini -->
+                    <div class="mt-3 pt-3 border-top" style="border-color: var(--pink-soft) !important;">
+                        <div class="small fw-semibold text-muted mb-2" id="labelRingkasanBulan">Kehadiran Guru Bulan Ini:</div>
+                        <div id="chipRingkasanGuru" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Daftar Tanggal Masuk -->
+                <div class="card shadow-sm overflow-hidden">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-3 px-md-4">
+                        <span class="fw-bold">Daftar Tanggal Masuk</span>
+                        <span class="badge badge-pink" id="badgeTotalLogAdmin">0 data</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Hari</th>
+                                    <th>Nama Guru</th>
+                                    <th>Status</th>
+                                    <th>Catatan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelDetail"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-menu Admin 2: Kelola Password Akun -->
+            <div id="subAdminPassword" class="card shadow-sm overflow-hidden d-none">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-3 px-md-4">
+                    <span class="fw-bold">Kelola Password Akun</span>
+                    <span class="badge badge-pink">Khusus Admin</span>
+                </div>
+                <div class="card-body p-3 p-md-4">
+                    <div id="passwordAlert"></div>
+
+                    <form id="formGantiPassword" class="row g-2 g-md-3 align-items-end mb-4">
+                        <div class="col-12 col-md-4">
+                            <label class="form-label small fw-semibold mb-1">Pilih Akun</label>
+                            <select id="targetUsername" class="form-select" required></select>
+                        </div>
+                        <div class="col-12 col-md-5">
+                            <label class="form-label small fw-semibold mb-1">Password Baru</label>
+                            <input type="text" id="passwordBaru" class="form-control" placeholder="Buat password baru (min. 3 karakter)" minlength="3" required>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <button type="submit" class="btn btn-pink w-100 fw-semibold">Simpan Password</button>
+                        </div>
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Nama / Peran</th>
+                                    <th>Password Aktif</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelAkunPassword"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- MODAL EDIT DATA ABSENSI (ADMIN) -->
+<div class="modal fade" id="modalEditAbsen" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
+        <div class="modal-content" style="border-radius: 16px; border: 1px solid var(--pink-soft);">
+            <div class="modal-header" style="background-color: var(--pink-soft); color: var(--pink-text);">
+                <h6 class="modal-title fw-bold mb-0">Edit Data Kehadiran</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <form id="formEditAbsen">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editId">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-muted mb-1">Guru & Tanggal</label>
+                        <div class="fw-semibold" id="editInfoGuruTanggal"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Status Kehadiran</label>
+                        <select id="editStatus" class="form-select" required>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Izin">Izin</option>
+                            <option value="Sakit">Sakit</option>
+                        </select>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-semibold">Catatan</label>
+                        <input type="text" id="editCatatan" class="form-control" placeholder="Contoh: Jilid 3 / Badal kelas">
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0 px-4 pb-4 gap-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-pink btn-sm fw-semibold flex-fill">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const AKUN_PENGGUNA = {
+    "ervi":   { name: "Ervi",            role: "admin", pin: "1234" },
+    "inda":   { name: "Ustadzah Inda",   role: "user",  pin: "1111" },
+    "yuli":   { name: "Ustadzah Yuli",   role: "user",  pin: "1111" },
+    "dela":   { name: "Ustadzah Dela",   role: "user",  pin: "1111" },
+    "nadya":  { name: "Ustadzah Nadya",  role: "user",  pin: "1111" },
+    "aqilla": { name: "Ustadzah Aqilla", role: "user",  pin: "1111" }
+};
+
+    const DAFTAR_GURU = Object.values(AKUN_PENGGUNA)
+        .filter(u => u.role === "user")
+        .map(u => u.name);
+
+    const NAMA_BULAN = {
+        "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
+        "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
+        "09": "September", "10": "Oktober", "11": "November", "12": "Desember"
+    };
+
+    // 1=Senin, 2=Selasa, 3=Rabu, 4=Kamis
+    const HARI_AKTIF = {
+        1: "Senin",
+        2: "Selasa",
+        3: "Rabu",
+        4: "Kamis"
+    };
+
+    const STORAGE_KEY = "data_absensi_tpq_pink_v9";
+    const SESSION_KEY = "sesi_login_tpq_pink_v9";
+    const PASSWORD_OVERRIDE_KEY = "password_custom_tpq_v9";
+
+    let currentUser = null;
+    let editModalInstance = null;
+
+    function getCustomPasswords() {
+        return JSON.parse(localStorage.getItem(PASSWORD_OVERRIDE_KEY)) || {};
+    }
+
+    function saveCustomPasswords(obj) {
+        localStorage.setItem(PASSWORD_OVERRIDE_KEY, JSON.stringify(obj));
+    }
+
+    function getActivePassword(username) {
+        const custom = getCustomPasswords();
+        if (custom[username] && String(custom[username]).trim() !== "") {
+            return String(custom[username]);
+        }
+        return AKUN_PENGGUNA[username] ? AKUN_PENGGUNA[username].pin : "";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const modalEl = document.getElementById("modalEditAbsen");
+        if (modalEl) {
+            editModalInstance = new bootstrap.Modal(modalEl);
+        }
+        isiPilihanAkunPassword();
+        isiPilihanFilterGuru();
+    });
+
+    function isiPilihanFilterGuru() {
+        const selectGuru = document.getElementById("filterGuruAdmin");
+        if (!selectGuru) return;
+        selectGuru.innerHTML = `<option value="">Semua Guru</option>`;
+        DAFTAR_GURU.forEach(nama => {
+            const opt = document.createElement("option");
+            opt.value = nama;
+            opt.textContent = nama;
+            selectGuru.appendChild(opt);
+        });
+    }
+
+    function gantiMenuGuru(menu) {
+        document.getElementById("subGuruAbsen").classList.toggle("d-none", menu !== "absen");
+        document.getElementById("subGuruRiwayat").classList.toggle("d-none", menu !== "riwayat");
+        document.getElementById("subGuruPassword").classList.toggle("d-none", menu !== "password");
+
+        const mapBtn = {
+            absen: "btnNavAbsen",
+            riwayat: "btnNavRiwayat",
+            password: "btnNavPassword"
+        };
+
+        Object.entries(mapBtn).forEach(([key, idBtn]) => {
+            const btn = document.getElementById(idBtn);
+            if (!btn) return;
+            if (key === menu) {
+                btn.classList.remove("btn-outline-pink");
+                btn.classList.add("btn-pink");
+            } else {
+                btn.classList.remove("btn-pink");
+                btn.classList.add("btn-outline-pink");
+            }
+        });
+
+        if (menu === "riwayat") {
+            renderRiwayatGuru();
+        }
+    }
+
+    function gantiMenuAdmin(menu) {
+        document.getElementById("subAdminKehadiran").classList.toggle("d-none", menu !== "kehadiran");
+        document.getElementById("subAdminPassword").classList.toggle("d-none", menu !== "password");
+
+        const btnKehadiran = document.getElementById("btnAdminKehadiran");
+        const btnPassword = document.getElementById("btnAdminPassword");
+
+        if (menu === "kehadiran") {
+            btnKehadiran.classList.remove("btn-outline-pink");
+            btnKehadiran.classList.add("btn-pink");
+            btnPassword.classList.remove("btn-pink");
+            btnPassword.classList.add("btn-outline-pink");
+            renderAdmin();
+        } else {
+            btnPassword.classList.remove("btn-outline-pink");
+            btnPassword.classList.add("btn-pink");
+            btnKehadiran.classList.remove("btn-pink");
+            btnKehadiran.classList.add("btn-outline-pink");
+            renderTabelPasswordAdmin();
+        }
+    }
+
+    function isiPilihanAkunPassword() {
+        const selectEl = document.getElementById("targetUsername");
+        if (!selectEl) return;
+        selectEl.innerHTML = "";
+        Object.entries(AKUN_PENGGUNA).forEach(([uname, info]) => {
+            const opt = document.createElement("option");
+            opt.value = uname;
+            opt.textContent = `${info.name} (${uname})`;
+            selectEl.appendChild(opt);
+        });
+    }
+
+    function togglePinVisibility() {
+        const pinInput = document.getElementById("loginPin");
+        const btn = document.getElementById("togglePinBtn");
+        if (pinInput.type === "password") {
+            pinInput.type = "text";
+            btn.textContent = "Sembunyi";
+        } else {
+            pinInput.type = "password";
+            btn.textContent = "Lihat";
+        }
+    }
+
+    const inputTanggal = document.getElementById("tanggalAbsen");
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+
+    function setTanggalHariIni() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        inputTanggal.value = `${y}-${m}-${d}`;
+        gantiMenuGuru("absen");
+        cekInfoHari();
+    }
+
+    function setFilterBulanIni() {
+        const now = new Date();
+        document.getElementById("filterBulan").value = String(now.getMonth() + 1).padStart(2, '0');
+        document.getElementById("filterTahun").value = String(now.getFullYear());
+        document.getElementById("filterGuruAdmin").value = "";
+        gantiMenuAdmin("kehadiran");
+    }
+
+    inputTanggal.value = `${yyyy}-${mm}-${dd}`;
+    document.getElementById("filterBulan").value = mm;
+
+    const filterTahun = document.getElementById("filterTahun");
+    for (let y = yyyy - 1; y <= yyyy + 1; y++) {
+        const opt = document.createElement("option");
+        opt.value = y;
+        opt.textContent = y;
+        if (y === yyyy) opt.selected = true;
+        filterTahun.appendChild(opt);
+    }
+
+    function cekInfoHari() {
+        const val = inputTanggal.value;
+        if (!val) return;
+        const [y, m, d] = val.split("-").map(Number);
+        const dayIndex = new Date(y, m - 1, d).getDay();
+        const infoEl = document.getElementById("infoHari");
+
+        if (HARI_AKTIF[dayIndex]) {
+            infoEl.innerHTML = `<span class="fw-semibold" style="color: var(--pink-primary);">Hari ${HARI_AKTIF[dayIndex]} (Jadwal Aktif)</span>`;
+        } else {
+            infoEl.innerHTML = `<span class="text-danger fw-semibold">Bukan hari Senin–Kamis (Absensi ditutup)</span>`;
+        }
+    }
+    inputTanggal.addEventListener("change", cekInfoHari);
+
+    document.getElementById("formLogin").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const uname = document.getElementById("loginUsername").value.trim().toLowerCase();
+        const pinInput = document.getElementById("loginPin").value.trim();
+        const akun = AKUN_PENGGUNA[uname];
+        const passwordAktif = getActivePassword(uname);
+
+        if (!akun || pinInput !== passwordAktif) {
+            document.getElementById("loginAlert").innerHTML = `
+                <div class="alert alert-danger py-2 small">Username atau password tidak sesuai.</div>
+            `;
+            return;
+        }
+
+        const sesi = { username: uname, name: akun.name, role: akun.role };
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
+        bukaAplikasi(sesi);
+    });
+
+    function bukaAplikasi(sesi) {
+        currentUser = sesi;
+        document.getElementById("loginAlert").innerHTML = "";
+        document.getElementById("loginSection").classList.add("d-none");
+        document.getElementById("appSection").classList.remove("d-none");
+
+        const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
+        document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}`;
+
+        if (sesi.role === "admin") {
+            document.getElementById("guruQuickNav").classList.add("d-none");
+            document.getElementById("adminQuickNav").classList.remove("d-none");
+            document.getElementById("panelAdmin").classList.remove("d-none");
+            document.getElementById("panelGuru").classList.add("d-none");
+            gantiMenuAdmin("kehadiran");
+        } else {
+            document.getElementById("adminQuickNav").classList.add("d-none");
+            document.getElementById("guruQuickNav").classList.remove("d-none");
+            document.getElementById("panelGuru").classList.remove("d-none");
+            document.getElementById("panelAdmin").classList.add("d-none");
+            document.getElementById("namaGuruTampil").value = sesi.name;
+            document.getElementById("guruPasswordAlert").innerHTML = "";
+            document.getElementById("formGantiPasswordGuru").reset();
+            gantiMenuGuru("absen");
+            cekInfoHari();
+            renderRiwayatGuru();
+        }
+    }
+
+    function logout() {
+        sessionStorage.removeItem(SESSION_KEY);
+        currentUser = null;
+        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginPin").value = "";
+        document.getElementById("loginPin").type = "password";
+        document.getElementById("togglePinBtn").textContent = "Lihat";
+        document.getElementById("appSection").classList.add("d-none");
+        document.getElementById("loginSection").classList.remove("d-none");
+    }
+
+    const savedSession = sessionStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+        bukaAplikasi(JSON.parse(savedSession));
+    }
+
+    function getData() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    }
+
+    function saveData(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function showAlert(msg, type) {
+        document.getElementById("alertBox").innerHTML = `
+            <div class="alert alert-${type}" role="alert">${msg}</div>
+        `;
+    }
+
+    function badgeStatus(status) {
+        if (status === "Hadir") return `<span class="badge badge-pink">Hadir</span>`;
+        if (status === "Izin") return `<span class="badge bg-warning text-dark">Izin</span>`;
+        return `<span class="badge bg-info text-dark">Sakit</span>`;
+    }
+
+    document.getElementById("formGantiPasswordGuru").addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "user") return;
+
+        const passLama = document.getElementById("passGuruLama").value.trim();
+        const passBaru = document.getElementById("passGuruBaru").value.trim();
+        const passKonfirmasi = document.getElementById("passGuruKonfirmasi").value.trim();
+        const alertEl = document.getElementById("guruPasswordAlert");
+        const passwordAktif = getActivePassword(currentUser.username);
+
+        if (passLama !== passwordAktif) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password saat ini tidak sesuai.</div>`;
+            return;
+        }
+
+        if (passBaru.length < 3) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password baru minimal 3 karakter.</div>`;
+            return;
+        }
+
+        if (passBaru !== passKonfirmasi) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Konfirmasi password baru tidak sama.</div>`;
+            return;
+        }
+
+        const custom = getCustomPasswords();
+        custom[currentUser.username] = passBaru;
+        saveCustomPasswords(custom);
+
+        document.getElementById("formGantiPasswordGuru").reset();
+        alertEl.innerHTML = `<div class="alert alert-success py-2 small">Password pribadi Anda berhasil diperbarui.</div>`;
+    });
+
+    document.getElementById("formGantiPassword").addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "admin") return;
+
+        const targetUser = document.getElementById("targetUsername").value;
+        const passBaru = document.getElementById("passwordBaru").value.trim();
+
+        if (passBaru.length < 3) {
+            document.getElementById("passwordAlert").innerHTML = `
+                <div class="alert alert-danger py-2 small">Password minimal 3 karakter.</div>
+            `;
+            return;
+        }
+
+        const custom = getCustomPasswords();
+        custom[targetUser] = passBaru;
+        saveCustomPasswords(custom);
+
+        document.getElementById("passwordBaru").value = "";
+        document.getElementById("passwordAlert").innerHTML = `
+            <div class="alert alert-success py-2 small">
+                Password untuk akun <b>${AKUN_PENGGUNA[targetUser].name}</b> (<code>${targetUser}</code>) berhasil diperbarui.
+            </div>
+        `;
+        renderTabelPasswordAdmin();
+    });
+
+    function resetPasswordDefault(username) {
+        if (!confirm(`Kembalikan password ${AKUN_PENGGUNA[username].name} ke password bawaan?`)) return;
+        const custom = getCustomPasswords();
+        delete custom[username];
+        saveCustomPasswords(custom);
+        document.getElementById("passwordAlert").innerHTML = `
+            <div class="alert alert-info py-2 small">
+                Password <b>${AKUN_PENGGUNA[username].name}</b> dikembalikan ke bawaan.
+            </div>
+        `;
+        renderTabelPasswordAdmin();
+    }
+
+    function renderTabelPasswordAdmin() {
+        const tbody = document.getElementById("tabelAkunPassword");
+        if (!tbody) return;
+        const custom = getCustomPasswords();
+        tbody.innerHTML = "";
+
+        Object.entries(AKUN_PENGGUNA).forEach(([uname, info]) => {
+            const aktif = getActivePassword(uname);
+            const isCustom = Boolean(custom[uname]);
+            tbody.innerHTML += `
+                <tr>
+                    <td><code>${uname}</code></td>
+                    <td class="fw-semibold">${info.name} <span class="text-muted small">(${info.role === "admin" ? "Admin" : "Guru"})</span></td>
+                    <td>
+                        <code>${aktif}</code>
+                        ${isCustom ? `<span class="badge badge-pink ms-1">Kustom</span>` : `<span class="badge bg-light text-muted border ms-1">Default</span>`}
+                    </td>
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-pink me-1" onclick="pilihAkunEditPass('${uname}')">Ubah</button>
+                        ${isCustom ? `<button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPasswordDefault('${uname}')">Reset</button>` : ""}
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function pilihAkunEditPass(uname) {
+        document.getElementById("targetUsername").value = uname;
+        document.getElementById("passwordBaru").focus();
+    }
+
+    function renderRiwayatGuru() {
+        if (!currentUser || currentUser.role !== "user") return;
+
+        const riwayat = getData()
+            .filter(item => item.nama === currentUser.name)
+            .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+        document.getElementById("badgeJumlahRiwayat").textContent = `${riwayat.length} data`;
+
+        const tbody = document.getElementById("tabelRiwayatGuru");
+        tbody.innerHTML = "";
+
+        if (riwayat.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-4">Belum ada riwayat absensi yang tercatat.</td></tr>`;
+            return;
+        }
+
+        riwayat.forEach(item => {
+            tbody.innerHTML += `
+                <tr>
+                    <td class="text-nowrap">${item.tanggal}</td>
+                    <td>${item.hari}</td>
+                    <td>${badgeStatus(item.status)}</td>
+                    <td class="text-muted small">${item.catatan}</td>
+                </tr>
+            `;
+        });
+    }
+
+    document.getElementById("formAbsen").addEventListener("submit", function(e) {
+        e.preventDefault();
+        if (!currentUser || currentUser.role !== "user") return;
+
+        const nama = currentUser.name;
+        const tanggal = document.getElementById("tanggalAbsen").value;
+        const status = document.getElementById("statusAbsen").value;
+        const catatan = document.getElementById("catatanAbsen").value.trim();
+
+        const [y, m, d] = tanggal.split("-").map(Number);
+        const dayIndex = new Date(y, m - 1, d).getDay();
+
+        if (!HARI_AKTIF[dayIndex]) {
+            showAlert("Absensi hanya bisa diisi untuk hari <b>Senin, Selasa, Rabu, atau Kamis</b>.", "danger");
+            return;
+        }
+
+        const data = getData();
+        const sudahAbsen = data.some(item => item.nama === nama && item.tanggal === tanggal);
+        if (sudahAbsen) {
+            showAlert(`Anda sudah mengisi absen pada tanggal <b>${tanggal}</b>.`, "warning");
+            return;
+        }
+
+        data.push({
+            id: Date.now(),
+            username: currentUser.username,
+            nama,
+            tanggal,
+            hari: HARI_AKTIF[dayIndex],
+            status,
+            catatan: catatan || "-"
+        });
+
+        saveData(data);
+        showAlert(`Alhamdulillah, absensi hari <b>${HARI_AKTIF[dayIndex]}</b> berhasil dicatat!`, "success");
+        document.getElementById("catatanAbsen").value = "";
+        renderRiwayatGuru();
+    });
+
+    function filterByChipGuru(namaGuru) {
+        const selectGuru = document.getElementById("filterGuruAdmin");
+        selectGuru.value = (selectGuru.value === namaGuru) ? "" : namaGuru;
+        renderAdmin();
+    }
+
+    function renderAdmin() {
+        const bulan = document.getElementById("filterBulan").value;
+        const tahun = document.getElementById("filterTahun").value;
+        const filterGuru = document.getElementById("filterGuruAdmin").value;
+        const prefix = `${tahun}-${bulan}`;
+
+        const dataBulan = getData().filter(item => item.tanggal.startsWith(prefix));
+
+        // Chip ringkasan cepat: siapa saja yang masuk di bulan terpilih
+        document.getElementById("labelRingkasanBulan").textContent =
+            `Kehadiran Guru Bulan ${NAMA_BULAN[bulan]} ${tahun} (klik nama untuk filter):`;
+
+        const chipContainer = document.getElementById("chipRingkasanGuru");
+        chipContainer.innerHTML = "";
+
+        DAFTAR_GURU.forEach(guru => {
+            const jumlahHadir = dataBulan.filter(item => item.nama === guru && item.status === "Hadir").length;
+            const isSelected = filterGuru === guru;
+            chipContainer.innerHTML += `
+                <button type="button"
+                    class="chip-guru"
+                    style="${isSelected ? 'background-color: var(--pink-primary); color: #fff; border-color: var(--pink-primary);' : ''}"
+                    onclick="filterByChipGuru('${guru}')">
+                    <span>${guru}</span>
+                    <span class="badge ${isSelected ? 'bg-white text-dark' : 'bg-white'}" style="${isSelected ? '' : 'color: var(--pink-primary);'}">${jumlahHadir}x</span>
+                </button>
+            `;
+        });
+
+        // Daftar tanggal masuk terfilter bulan, tahun, dan nama guru
+        const dataTampil = dataBulan
+            .filter(item => !filterGuru || item.nama === filterGuru)
+            .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+        document.getElementById("badgeTotalLogAdmin").textContent = `${dataTampil.length} data`;
+
+        const tbodyDetail = document.getElementById("tabelDetail");
+        tbodyDetail.innerHTML = "";
+
+        if (dataTampil.length === 0) {
+            tbodyDetail.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">Belum ada data kehadiran pada filter bulan/guru ini.</td></tr>`;
+            return;
+        }
+
+        dataTampil.forEach(item => {
+            tbodyDetail.innerHTML += `
+                <tr>
+                    <td class="text-nowrap">${item.tanggal}</td>
+                    <td>${item.hari}</td>
+                    <td class="fw-semibold text-nowrap">${item.nama}</td>
+                    <td>${badgeStatus(item.status)}</td>
+                    <td class="text-muted small">${item.catatan}</td>
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-sm btn-outline-pink me-1" onclick="bukaModalEdit(${item.id})">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusData(${item.id})">Hapus</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function bukaModalEdit(id) {
+        const target = getData().find(item => item.id === id);
+        if (!target) return;
+
+        document.getElementById("editId").value = target.id;
+        document.getElementById("editInfoGuruTanggal").textContent = `${target.nama} · ${target.hari}, ${target.tanggal}`;
+        document.getElementById("editStatus").value = target.status;
+        document.getElementById("editCatatan").value = target.catatan === "-" ? "" : target.catatan;
+
+        if (editModalInstance) {
+            editModalInstance.show();
+        }
+    }
+
+    document.getElementById("formEditAbsen").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const id = Number(document.getElementById("editId").value);
+        const statusBaru = document.getElementById("editStatus").value;
+        const catatanBaru = document.getElementById("editCatatan").value.trim();
+
+        const updated = getData().map(item => {
+            if (item.id === id) {
+                return {
+                    ...item,
+                    status: statusBaru,
+                    catatan: catatanBaru || "-"
+                };
+            }
+            return item;
+        });
+
+        saveData(updated);
+        if (editModalInstance) {
+            editModalInstance.hide();
+        }
+        renderAdmin();
+    });
+
+    function hapusData(id) {
+        if (!confirm("Yakin ingin menghapus data absensi ini?")) return;
+        const updated = getData().filter(item => item.id !== id);
+        saveData(updated);
+        renderAdmin();
+    }
+
+    function exportCSV() {
+        const bulan = document.getElementById("filterBulan").value;
+        const tahun = document.getElementById("filterTahun").value;
+        const filterGuru = document.getElementById("filterGuruAdmin").value;
+        const prefix = `${tahun}-${bulan}`;
+
+        const dataExport = getData()
+            .filter(item => item.tanggal.startsWith(prefix))
+            .filter(item => !filterGuru || item.nama === filterGuru);
+
+        if (dataExport.length === 0) {
+            alert("Tidak ada data pada filter ini untuk di-export.");
+            return;
+        }
+
+        let csv = "Tanggal,Hari,Nama Guru,Status,Catatan\n";
+        dataExport.forEach(row => {
+            csv += `"${row.tanggal}","${row.hari}","${row.nama}","${row.status}","${row.catatan}"\n`;
+        });
+
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Rekap_Absen_TPQ_${tahun}_${bulan}.csv`;
+        link.click();
+    }
+</script>
+</body>
+</html>
