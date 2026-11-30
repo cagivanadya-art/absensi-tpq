@@ -95,6 +95,13 @@
             font-weight: 600;
         }
 
+        .badge-belum {
+            background-color: #fff1f2;
+            color: #9f1239;
+            border: 1px solid #fecdd3;
+            font-weight: 600;
+        }
+
         .form-control:focus, .form-select:focus {
             border-color: var(--pink-border);
             box-shadow: 0 0 0 0.25rem rgba(214, 51, 132, 0.18);
@@ -131,6 +138,19 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
+        }
+
+        .chip-belum {
+            background-color: #fff1f2;
+            color: #9f1239;
+            border: 1px solid #fecdd3;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .link-pink {
@@ -216,9 +236,9 @@
                 padding: 7px 8px;
             }
 
-            .chip-guru {
+            .chip-guru, .chip-belum {
                 padding: 4px 9px;
-                font-size: 0.76rem;
+                font-size: 0.75rem;
             }
         }
 
@@ -472,7 +492,7 @@
 
             <!-- Sub-menu Admin 1: Daftar Tanggal Masuk Per Bulan -->
             <div id="subAdminKehadiran">
-                <div class="card shadow-sm p-3 mb-3 mb-md-4 no-print">
+                <div class="card shadow-sm p-3 mb-3 no-print">
                     <div class="row g-2 g-md-3 align-items-end">
                         <div class="col-6 col-md-3">
                             <label class="form-label small fw-semibold mb-1">Bulan</label>
@@ -513,29 +533,65 @@
                         </div>
                     </div>
 
+                    <!-- Baris Backup & Restore JSON -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top" style="border-color: var(--pink-soft) !important;">
+                        <div class="small text-muted">Cadangan data lokal (JSON):</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-sm btn-outline-pink fw-semibold px-3" onclick="backupJSON()">
+                                Backup JSON
+                            </button>
+                            <label class="btn btn-sm btn-outline-pink fw-semibold px-3 mb-0" style="cursor: pointer;">
+                                Restore JSON
+                                <input type="file" id="inputRestoreJSON" accept="application/json,.json" class="d-none" onchange="restoreJSON(event)">
+                            </label>
+                        </div>
+                    </div>
+
                     <!-- Ringkasan Cepat Siapa Saja yang Masuk Bulan Ini -->
                     <div class="mt-3 pt-3 border-top" style="border-color: var(--pink-soft) !important;">
                         <div class="small fw-semibold text-muted mb-2" id="labelRingkasanBulan">Kehadiran Guru Bulan Ini:</div>
                         <div id="chipRingkasanGuru" class="d-flex flex-wrap gap-2"></div>
                     </div>
+
+                    <!-- Cek Sudah vs Belum Absen per Tanggal -->
+                    <div class="mt-3 pt-3 border-top" style="border-color: var(--pink-soft) !important;">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                            <span class="small fw-semibold text-muted">Cek Absen Per Tanggal:</span>
+                            <input type="date" id="tanggalCekAdmin" class="form-control" style="max-width: 180px; min-height: 34px; font-size: 0.82rem;" onchange="renderCekTanggalAdmin()">
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6">
+                                <div class="small fw-semibold mb-1" style="color: var(--pink-text);">Sudah Absen:</div>
+                                <div id="listSudahAbsenTanggal" class="d-flex flex-wrap gap-1"></div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="small fw-semibold mb-1" style="color: #9f1239;">Belum Absen:</div>
+                                <div id="listBelumAbsenTanggal" class="d-flex flex-wrap gap-1"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Tabel Ringkasan Bulanan Guru (Tampil Rapi Saat Dicetak) -->
-                <div id="printRekapGuru" class="d-none">
-                    <div class="fw-bold mb-2">Ringkasan Jumlah Kehadiran Bulanan</div>
-                    <table class="table table-bordered align-middle text-center mb-3">
-                        <thead>
-                            <tr>
-                                <th class="text-start">Nama Guru</th>
-                                <th>Hadir</th>
-                                <th>Izin</th>
-                                <th>Sakit</th>
-                                <th>Total</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tabelPrintRingkasan"></tbody>
-                    </table>
-                    <div class="fw-bold mb-2">Rincian Tanggal Kehadiran</div>
+                <!-- Tabel Ringkasan Bulanan Guru (Tampil di Layar Admin & Hasil Cetak) -->
+                <div class="card shadow-sm overflow-hidden mb-3" id="printRekapGuru">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center py-2 px-3 px-md-4 no-print">
+                        <span class="fw-bold small">Ringkasan Kehadiran Bulanan Per Guru</span>
+                        <span class="badge badge-pink" id="badgePeriodeRekap">-</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle text-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">Nama Guru</th>
+                                    <th>Hadir</th>
+                                    <th>Izin</th>
+                                    <th>Sakit</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelPrintRingkasan"></tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <!-- Daftar Tanggal Masuk -->
@@ -968,6 +1024,7 @@
     }
 
     const inputTanggal = document.getElementById("tanggalAbsen");
+    const inputCekAdmin = document.getElementById("tanggalCekAdmin");
     const today = new Date();
     const yyyy = today.getFullYear();
     const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -985,13 +1042,18 @@
 
     function setFilterBulanIni() {
         const now = new Date();
-        document.getElementById("filterBulan").value = String(now.getMonth() + 1).padStart(2, '0');
-        document.getElementById("filterTahun").value = String(now.getFullYear());
+        const y = String(now.getFullYear());
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        document.getElementById("filterBulan").value = m;
+        document.getElementById("filterTahun").value = y;
         document.getElementById("filterGuruAdmin").value = "";
+        if (inputCekAdmin) inputCekAdmin.value = `${y}-${m}-${d}`;
         gantiMenuAdmin("kehadiran");
     }
 
     inputTanggal.value = `${yyyy}-${mm}-${dd}`;
+    if (inputCekAdmin) inputCekAdmin.value = `${yyyy}-${mm}-${dd}`;
     document.getElementById("filterBulan").value = mm;
 
     const filterTahun = document.getElementById("filterTahun");
@@ -1281,6 +1343,54 @@
         renderAdmin();
     }
 
+    function renderCekTanggalAdmin() {
+        const tgl = inputCekAdmin ? inputCekAdmin.value : "";
+        const sudahEl = document.getElementById("listSudahAbsenTanggal");
+        const belumEl = document.getElementById("listBelumAbsenTanggal");
+        if (!sudahEl || !belumEl) return;
+
+        if (!tgl) {
+            sudahEl.innerHTML = `<span class="text-muted small">-</span>`;
+            belumEl.innerHTML = `<span class="text-muted small">-</span>`;
+            return;
+        }
+
+        const [y, m, d] = tgl.split("-").map(Number);
+        const dayIndex = new Date(y, m - 1, d).getDay();
+        const logTanggal = getData().filter(item => item.tanggal === tgl);
+
+        const sudahGuru = [];
+        const belumGuru = [];
+
+        DAFTAR_GURU.forEach(guru => {
+            const entri = logTanggal.find(item => item.nama === guru);
+            if (entri) {
+                sudahGuru.push({ guru, status: entri.status });
+            } else {
+                belumGuru.push(guru);
+            }
+        });
+
+        sudahEl.innerHTML = sudahGuru.length
+            ? sudahGuru.map(g => `
+                <button type="button" class="chip-guru" onclick="filterByChipGuru('${g.guru}')">
+                    <span>${g.guru}</span>
+                    <span class="badge bg-white" style="color: var(--pink-primary);">${g.status}</span>
+                </button>
+            `).join("")
+            : `<span class="text-muted small">Belum ada yang absen</span>`;
+
+        if (!HARI_AKTIF[dayIndex]) {
+            belumEl.innerHTML = `<span class="text-muted small">Bukan hari jadwal aktif (Senin–Kamis)</span>`;
+        } else if (belumGuru.length === 0) {
+            belumEl.innerHTML = `<span class="small fw-semibold" style="color: var(--pink-text);">Semua guru sudah absen</span>`;
+        } else {
+            belumEl.innerHTML = belumGuru.map(g => `
+                <span class="chip-belum">${g}</span>
+            `).join("");
+        }
+    }
+
     function renderAdmin() {
         const bulan = document.getElementById("filterBulan").value;
         const tahun = document.getElementById("filterTahun").value;
@@ -1291,6 +1401,7 @@
 
         document.getElementById("printPeriodeInfo").textContent = `Periode: ${NAMA_BULAN[bulan]} ${tahun}`;
         document.getElementById("printFilterInfo").textContent = `Filter Guru: ${filterGuru || "Semua Guru"}`;
+        document.getElementById("badgePeriodeRekap").textContent = `${NAMA_BULAN[bulan]} ${tahun}`;
 
         document.getElementById("labelRingkasanBulan").textContent =
             `Kehadiran Guru Bulan ${NAMA_BULAN[bulan]} ${tahun} (klik nama untuk filter):`;
@@ -1335,6 +1446,8 @@
             `;
         });
 
+        renderCekTanggalAdmin();
+
         const dataTampil = dataBulan
             .filter(item => !filterGuru || item.nama === filterGuru)
             .sort((a, b) => b.tanggal.localeCompare(a.tanggal));
@@ -1369,6 +1482,72 @@
     function cetakLaporan() {
         renderAdmin();
         window.print();
+    }
+
+    function backupJSON() {
+        const payload = {
+            app: "Absensi Guru Mengajar TPQ Al Muhajirin",
+            exportedAt: new Date().toISOString(),
+            attendance: getData()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Backup_Absen_TPQ_Al_Muhajirin_${yyyy}_${mm}_${dd}.json`;
+        link.click();
+    }
+
+    function restoreJSON(event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                const incoming = Array.isArray(parsed)
+                    ? parsed
+                    : (Array.isArray(parsed.attendance) ? parsed.attendance : null);
+
+                if (!incoming) {
+                    alert("Format file JSON tidak dikenali.");
+                    return;
+                }
+
+                const existing = getData();
+                const merged = [...existing];
+                let addedCount = 0;
+
+                incoming.forEach(row => {
+                    if (!row || !row.nama || !row.tanggal) return;
+                    const exists = merged.some(item =>
+                        (item.id && row.id && Number(item.id) === Number(row.id)) ||
+                        (item.nama === row.nama && item.tanggal === row.tanggal)
+                    );
+                    if (!exists) {
+                        merged.push({
+                            id: row.id || (Date.now() + Math.floor(Math.random() * 1000)),
+                            username: row.username || "",
+                            nama: row.nama,
+                            tanggal: row.tanggal,
+                            hari: row.hari || "-",
+                            status: row.status || "Hadir",
+                            catatan: row.catatan || "-"
+                        });
+                        addedCount++;
+                    }
+                });
+
+                saveData(merged);
+                renderAdmin();
+                alert(`Restore selesai. ${addedCount} data baru ditambahkan.`);
+            } catch (err) {
+                alert("Gagal membaca file JSON: pastikan file valid.");
+            } finally {
+                event.target.value = "";
+            }
+        };
+        reader.readAsText(file);
     }
 
     function bukaModalEdit(id) {
