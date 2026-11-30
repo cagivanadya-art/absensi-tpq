@@ -11,8 +11,6 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Opsional: aktifkan script GIS di bawah jika sudah punya Google OAuth Client ID -->
-    <!-- <script src="https://accounts.google.com/gsi/client" async defer></script> -->
     <style>
         :root {
             --pink-bg: #fff5f8;
@@ -242,7 +240,7 @@
             <div class="text-center mb-4">
                 <span class="badge badge-pink px-3 py-2 mb-2">Jadwal Aktif: Senin – Kamis</span>
                 <h4 class="fw-bold mb-1 app-title">Absensi Guru Mengajar TPQ Al Muhajirin</h4>
-                <p class="text-muted small mb-0">Masuk menggunakan username & password atau akun Google</p>
+                <p class="text-muted small mb-0">Masuk menggunakan username & password atau email pribadi</p>
             </div>
 
             <div id="loginAlert"></div>
@@ -305,7 +303,7 @@
             <!-- Tombol Menu Admin (Laptop & HP) -->
             <div id="adminQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
                 <button type="button" id="btnAdminKehadiran" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('kehadiran')">Daftar Kehadiran</button>
-                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Password & Google</button>
+                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Password</button>
                 <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setFilterBulanIni()">Bulan Ini</button>
             </div>
         </div>
@@ -510,30 +508,26 @@
                 </div>
             </div>
 
-            <!-- Sub-menu Admin 2: Kelola Password & Email Google -->
+            <!-- Sub-menu Admin 2: Kelola Password Akun -->
             <div id="subAdminPassword" class="card shadow-sm overflow-hidden d-none">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-3 px-md-4">
-                    <span class="fw-bold">Kelola Password & Akun Google</span>
+                    <span class="fw-bold">Kelola Password Akun</span>
                     <span class="badge badge-pink">Khusus Admin</span>
                 </div>
                 <div class="card-body p-3 p-md-4">
                     <div id="passwordAlert"></div>
 
                     <form id="formGantiPassword" class="row g-2 g-md-3 align-items-end mb-4">
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-4">
                             <label class="form-label small fw-semibold mb-1">Pilih Akun</label>
-                            <select id="targetUsername" class="form-select" onchange="isiInputGoogleAkun()" required></select>
+                            <select id="targetUsername" class="form-select" required></select>
                         </div>
-                        <div class="col-12 col-md-3">
+                        <div class="col-12 col-md-5">
                             <label class="form-label small fw-semibold mb-1">Password Baru</label>
-                            <input type="text" id="passwordBaru" class="form-control" placeholder="Min. 3 karakter (opsional jika ubah email)">
+                            <input type="text" id="passwordBaru" class="form-control" placeholder="Buat password baru (min. 3 karakter)" minlength="3" required>
                         </div>
                         <div class="col-12 col-md-3">
-                            <label class="form-label small fw-semibold mb-1">Email Google Terdaftar</label>
-                            <input type="email" id="emailGoogleAkun" class="form-control" placeholder="nama@gmail.com">
-                        </div>
-                        <div class="col-12 col-md-3">
-                            <button type="submit" class="btn btn-pink w-100 fw-semibold">Simpan Perubahan</button>
+                            <button type="submit" class="btn btn-pink w-100 fw-semibold">Simpan Password</button>
                         </div>
                     </form>
 
@@ -544,7 +538,6 @@
                                     <th>Username</th>
                                     <th>Nama / Peran</th>
                                     <th>Password Aktif</th>
-                                    <th>Email Google</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -568,7 +561,7 @@
             </div>
             <div class="modal-body p-4">
                 <p class="small text-muted mb-3">
-                    Jika kamu lupa password akun guru, hubungi <b>Admin (Ervi)</b> agar password direset di menu <b>Kelola Password & Akun Google</b> atau login menggunakan <b>Akun Google</b> yang sudah didaftarkan.
+                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Kelola Password</b> atau masuk menggunakan <b>Akun Google</b> dengan email pribadi.
                 </p>
                 <div class="p-3 rounded-3 mb-3" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
                     <div class="small fw-semibold mb-2">Reset Darurat Password Admin (Ervi)</div>
@@ -594,7 +587,7 @@
     </div>
 </div>
 
-<!-- MODAL LOGIN AKUN GOOGLE -->
+<!-- MODAL LOGIN AKUN GOOGLE (EMAIL PRIBADI BEBAS) -->
 <div class="modal fade" id="modalLoginGoogle" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
         <div class="modal-content" style="border-radius: 16px; border: 1px solid var(--pink-soft);">
@@ -605,21 +598,21 @@
             <form id="formLoginGoogle">
                 <div class="modal-body p-4">
                     <p class="small text-muted mb-3">
-                        Masukkan alamat email Google yang sudah terdaftar pada akun TPQ Al Muhajirin (admin bisa mendaftarkan email guru di panel <b>Kelola Password & Akun Google</b>).
+                        Masukkan email Google pribadi kamu dan pilih profil akun yang ingin digunakan.
                     </p>
                     <div id="googleLoginAlert"></div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Email Google</label>
+                        <label class="form-label fw-semibold">Email Google Pribadi</label>
                         <input type="email" id="inputEmailGoogleLogin" class="form-control" placeholder="contoh@gmail.com" required>
                     </div>
-                    <div class="small text-muted">
-                        Atau pilih cepat email terdaftar:
-                        <div id="daftarEmailCepat" class="d-flex flex-wrap gap-1 mt-2"></div>
+                    <div class="mb-0">
+                        <label class="form-label fw-semibold">Masuk Sebagai</label>
+                        <select id="pilihProfilGoogle" class="form-select"></select>
                     </div>
                 </div>
                 <div class="modal-footer border-0 pt-0 px-4 pb-4 gap-2">
                     <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-pink btn-sm fw-semibold flex-fill">Lanjutkan</button>
+                    <button type="submit" class="btn btn-pink btn-sm fw-semibold flex-fill">Masuk</button>
                 </div>
             </form>
         </div>
@@ -666,12 +659,12 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     const AKUN_PENGGUNA = {
-        "ervi":   { name: "Ervi",            role: "admin", pin: "1234", googleEmail: "ervi.almuhajirin@gmail.com" },
-        "inda":   { name: "Ustadzah Inda",   role: "user",  pin: "1111", googleEmail: "inda.almuhajirin@gmail.com" },
-        "yuli":   { name: "Ustadzah Yuli",   role: "user",  pin: "1111", googleEmail: "yuli.almuhajirin@gmail.com" },
-        "dela":   { name: "Ustadzah Dela",   role: "user",  pin: "1111", googleEmail: "dela.almuhajirin@gmail.com" },
-        "nadya":  { name: "Ustadzah Nadya",  role: "user",  pin: "1111", googleEmail: "nadya.almuhajirin@gmail.com" },
-        "aqilla": { name: "Ustadzah Aqilla", role: "user",  pin: "1111", googleEmail: "aqilla.almuhajirin@gmail.com" }
+        "ervi":   { name: "Ervi",            role: "admin", pin: "1234" },
+        "inda":   { name: "Ustadzah Inda",   role: "user",  pin: "1111" },
+        "yuli":   { name: "Ustadzah Yuli",   role: "user",  pin: "1111" },
+        "dela":   { name: "Ustadzah Dela",   role: "user",  pin: "1111" },
+        "nadya":  { name: "Ustadzah Nadya",  role: "user",  pin: "1111" },
+        "aqilla": { name: "Ustadzah Aqilla", role: "user",  pin: "1111" }
     };
 
     const KODE_PEMULIHAN_ADMIN = "ALMUHAJIRIN-ADMIN";
@@ -694,10 +687,9 @@
         4: "Kamis"
     };
 
-    const STORAGE_KEY = "data_absensi_tpq_almuhajirin_v1";
-    const SESSION_KEY = "sesi_login_tpq_almuhajirin_v1";
-    const PASSWORD_OVERRIDE_KEY = "password_custom_tpq_almuhajirin_v1";
-    const GOOGLE_EMAIL_OVERRIDE_KEY = "google_email_custom_tpq_almuhajirin_v1";
+    const STORAGE_KEY = "data_absensi_tpq_almuhajirin_v2";
+    const SESSION_KEY = "sesi_login_tpq_almuhajirin_v2";
+    const PASSWORD_OVERRIDE_KEY = "password_custom_tpq_almuhajirin_v2";
 
     let currentUser = null;
     let editModalInstance = null;
@@ -749,33 +741,6 @@
         return AKUN_PENGGUNA[username] ? AKUN_PENGGUNA[username].pin : "";
     }
 
-    function getCustomGoogleEmails() {
-        return JSON.parse(localStorage.getItem(GOOGLE_EMAIL_OVERRIDE_KEY)) || {};
-    }
-
-    function saveCustomGoogleEmails(obj) {
-        localStorage.setItem(GOOGLE_EMAIL_OVERRIDE_KEY, JSON.stringify(obj));
-    }
-
-    function getActiveGoogleEmail(username) {
-        const custom = getCustomGoogleEmails();
-        if (custom[username] && String(custom[username]).trim() !== "") {
-            return String(custom[username]).trim().toLowerCase();
-        }
-        return AKUN_PENGGUNA[username] ? String(AKUN_PENGGUNA[username].googleEmail || "").trim().toLowerCase() : "";
-    }
-
-    function findAccountByGoogleEmail(email) {
-        const normalized = String(email || "").trim().toLowerCase();
-        if (!normalized) return null;
-        for (const [uname, info] of Object.entries(AKUN_PENGGUNA)) {
-            if (getActiveGoogleEmail(uname) === normalized) {
-                return { username: uname, ...info };
-            }
-        }
-        return null;
-    }
-
     document.addEventListener("DOMContentLoaded", () => {
         const modalEditEl = document.getElementById("modalEditAbsen");
         if (modalEditEl) editModalInstance = new bootstrap.Modal(modalEditEl);
@@ -788,8 +753,20 @@
 
         isiPilihanAkunPassword();
         isiPilihanFilterGuru();
-        isiInputGoogleAkun();
+        isiPilihanProfilGoogle();
     });
+
+    function isiPilihanProfilGoogle() {
+        const selectEl = document.getElementById("pilihProfilGoogle");
+        if (!selectEl) return;
+        selectEl.innerHTML = "";
+        Object.entries(AKUN_PENGGUNA).forEach(([uname, info]) => {
+            const opt = document.createElement("option");
+            opt.value = uname;
+            opt.textContent = `${info.name} (${info.role === "admin" ? "Admin" : "Guru"})`;
+            selectEl.appendChild(opt);
+        });
+    }
 
     function bukaModalLupaPassword() {
         document.getElementById("resetDaruratAlert").innerHTML = "";
@@ -823,56 +800,33 @@
     function bukaModalLoginGoogle() {
         document.getElementById("googleLoginAlert").innerHTML = "";
         document.getElementById("inputEmailGoogleLogin").value = "";
-
-        const container = document.getElementById("daftarEmailCepat");
-        container.innerHTML = "";
-        Object.entries(AKUN_PENGGUNA).forEach(([uname, info]) => {
-            const emailAktif = getActiveGoogleEmail(uname);
-            if (!emailAktif) return;
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "btn btn-sm btn-outline-pink";
-            btn.style.minHeight = "30px";
-            btn.style.fontSize = "0.76rem";
-            btn.textContent = `${info.name} (${emailAktif})`;
-            btn.onclick = () => {
-                document.getElementById("inputEmailGoogleLogin").value = emailAktif;
-            };
-            container.appendChild(btn);
-        });
-
         if (loginGoogleModalInstance) loginGoogleModalInstance.show();
     }
 
     document.getElementById("formLoginGoogle").addEventListener("submit", function(e) {
         e.preventDefault();
         const emailInput = document.getElementById("inputEmailGoogleLogin").value.trim().toLowerCase();
-        const matched = findAccountByGoogleEmail(emailInput);
+        const profilKey = document.getElementById("pilihProfilGoogle").value;
+        const akun = AKUN_PENGGUNA[profilKey];
 
-        if (!matched) {
+        if (!emailInput || !akun) {
             document.getElementById("googleLoginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Email Google belum terdaftar pada akun mana pun. Minta admin mendaftarkannya di menu Kelola Password & Akun Google.</div>
+                <div class="alert alert-danger py-2 small">Masukkan email Google pribadi yang valid.</div>
             `;
             return;
         }
 
         const sesi = {
-            username: matched.username,
-            name: matched.name,
-            role: matched.role,
-            loginMethod: "google"
+            username: profilKey,
+            name: akun.name,
+            role: akun.role,
+            loginMethod: "google",
+            googleEmail: emailInput
         };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
         if (loginGoogleModalInstance) loginGoogleModalInstance.hide();
         bukaAplikasi(sesi);
     });
-
-    function isiInputGoogleAkun() {
-        const selectEl = document.getElementById("targetUsername");
-        const emailInput = document.getElementById("emailGoogleAkun");
-        if (!selectEl || !emailInput) return;
-        emailInput.value = getActiveGoogleEmail(selectEl.value);
-    }
 
     function isiPilihanFilterGuru() {
         const selectGuru = document.getElementById("filterGuruAdmin");
@@ -932,7 +886,6 @@
             btnPassword.classList.add("btn-pink");
             btnKehadiran.classList.remove("btn-pink");
             btnKehadiran.classList.add("btn-outline-pink");
-            isiInputGoogleAkun();
             renderTabelPasswordAdmin();
         }
     }
@@ -1038,8 +991,8 @@
         document.getElementById("appSection").classList.remove("d-none");
 
         const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
-        const suffixMetode = sesi.loginMethod === "google" ? " · Google" : "";
-        document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}${suffixMetode}`;
+        const suffixGoogle = sesi.loginMethod === "google" && sesi.googleEmail ? ` · ${sesi.googleEmail}` : "";
+        document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}${suffixGoogle}`;
 
         if (sesi.role === "admin") {
             document.getElementById("guruQuickNav").classList.add("d-none");
@@ -1136,41 +1089,22 @@
 
         const targetUser = document.getElementById("targetUsername").value;
         const passBaru = document.getElementById("passwordBaru").value.trim();
-        const emailBaru = document.getElementById("emailGoogleAkun").value.trim().toLowerCase();
 
-        if (!passBaru && !emailBaru) {
+        if (passBaru.length < 3) {
             document.getElementById("passwordAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Isi password baru atau email Google terlebih dahulu.</div>
+                <div class="alert alert-danger py-2 small">Password minimal 3 karakter.</div>
             `;
             return;
         }
 
-        const pesanBagian = [];
-
-        if (passBaru) {
-            if (passBaru.length < 3) {
-                document.getElementById("passwordAlert").innerHTML = `
-                    <div class="alert alert-danger py-2 small">Password minimal 3 karakter.</div>
-                `;
-                return;
-            }
-            const customPass = getCustomPasswords();
-            customPass[targetUser] = passBaru;
-            saveCustomPasswords(customPass);
-            pesanBagian.push("password");
-        }
-
-        if (emailBaru) {
-            const customEmail = getCustomGoogleEmails();
-            customEmail[targetUser] = emailBaru;
-            saveCustomGoogleEmails(customEmail);
-            pesanBagian.push("email Google");
-        }
+        const custom = getCustomPasswords();
+        custom[targetUser] = passBaru;
+        saveCustomPasswords(custom);
 
         document.getElementById("passwordBaru").value = "";
         document.getElementById("passwordAlert").innerHTML = `
             <div class="alert alert-success py-2 small">
-                Perubahan ${pesanBagian.join(" & ")} untuk akun <b>${AKUN_PENGGUNA[targetUser].name}</b> (<code>${targetUser}</code>) berhasil disimpan.
+                Password untuk akun <b>${AKUN_PENGGUNA[targetUser].name}</b> (<code>${targetUser}</code>) berhasil diperbarui.
             </div>
         `;
         renderTabelPasswordAdmin();
@@ -1192,25 +1126,23 @@
     function renderTabelPasswordAdmin() {
         const tbody = document.getElementById("tabelAkunPassword");
         if (!tbody) return;
-        const customPass = getCustomPasswords();
+        const custom = getCustomPasswords();
         tbody.innerHTML = "";
 
         Object.entries(AKUN_PENGGUNA).forEach(([uname, info]) => {
-            const aktifPass = getActivePassword(uname);
-            const isCustomPass = Boolean(customPass[uname]);
-            const aktifEmail = getActiveGoogleEmail(uname);
+            const aktif = getActivePassword(uname);
+            const isCustom = Boolean(custom[uname]);
             tbody.innerHTML += `
                 <tr>
                     <td><code>${uname}</code></td>
                     <td class="fw-semibold">${info.name} <span class="text-muted small">(${info.role === "admin" ? "Admin" : "Guru"})</span></td>
                     <td>
-                        <code>${aktifPass}</code>
-                        ${isCustomPass ? `<span class="badge badge-pink ms-1">Kustom</span>` : `<span class="badge bg-light text-muted border ms-1">Default</span>`}
+                        <code>${aktif}</code>
+                        ${isCustom ? `<span class="badge badge-pink ms-1">Kustom</span>` : `<span class="badge bg-light text-muted border ms-1">Default</span>`}
                     </td>
-                    <td class="small">${aktifEmail || `<span class="text-muted">-</span>`}</td>
                     <td class="text-nowrap">
                         <button type="button" class="btn btn-sm btn-outline-pink me-1" onclick="pilihAkunEditPass('${uname}')">Ubah</button>
-                        ${isCustomPass ? `<button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPasswordDefault('${uname}')">Reset Pass</button>` : ""}
+                        ${isCustom ? `<button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetPasswordDefault('${uname}')">Reset</button>` : ""}
                     </td>
                 </tr>
             `;
@@ -1219,7 +1151,6 @@
 
     function pilihAkunEditPass(uname) {
         document.getElementById("targetUsername").value = uname;
-        isiInputGoogleAkun();
         document.getElementById("passwordBaru").focus();
     }
 
