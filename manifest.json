@@ -1,0 +1,25 @@
+{
+  "name": "Absensi Guru Mengajar TPQ",
+  "short_name": "Absen TPQ",
+  "description": "Aplikasi absensi kehadiran guru mengajar TPQ jadwal Senin - Kamis.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff5f8",
+  "theme_color": "#d63384",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
