@@ -33,12 +33,12 @@
         .card {
             background-color: var(--pink-card);
             border: 1px solid var(--pink-soft);
-            border-radius: 18px;
+            border-radius: 20px;
         }
 
         .auth-shell {
             max-width: 430px;
-            border-radius: 26px;
+            border-radius: 28px;
             overflow: hidden;
             border: 1px solid var(--pink-soft);
             background-color: #ffffff;
@@ -56,6 +56,27 @@
             border-top-right-radius: 24px;
             margin-top: -14px;
             padding: 22px;
+        }
+
+        .home-shell {
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--pink-soft);
+            background-color: #ffffff;
+        }
+
+        .home-hero {
+            background: linear-gradient(135deg, var(--pink-primary) 0%, #ec4899 100%);
+            color: #ffffff;
+            padding: 20px 22px 30px;
+        }
+
+        .home-sheet {
+            background-color: #ffffff;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            margin-top: -16px;
+            padding: 20px 22px 22px;
         }
 
         .pill-input {
@@ -107,16 +128,16 @@
         .social-row-btn {
             background-color: #ffffff;
             border: 1px solid var(--pink-soft);
-            border-radius: 14px;
-            padding: 10px 14px;
+            border-radius: 16px;
+            padding: 11px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             width: 100%;
             color: #3b1c2a;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.06);
+            box-shadow: 0 4px 12px rgba(214, 51, 132, 0.06);
         }
 
         .social-row-btn:hover {
@@ -126,7 +147,7 @@
 
         .btn {
             min-height: 44px;
-            border-radius: 10px;
+            border-radius: 12px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -134,12 +155,12 @@
 
         .btn-sm {
             min-height: 36px;
-            border-radius: 8px;
+            border-radius: 10px;
         }
 
         .form-control, .form-select {
             min-height: 44px;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 1rem;
         }
 
@@ -246,24 +267,24 @@
             }
 
             .card {
-                border-radius: 14px;
+                border-radius: 18px;
             }
 
             .card-body {
-                padding: 0.95rem !important;
+                padding: 1rem !important;
             }
 
-            .auth-shell {
-                border-radius: 22px;
+            .auth-shell, .home-shell {
+                border-radius: 24px;
             }
 
-            .auth-sheet {
+            .auth-sheet, .home-sheet {
                 padding: 18px 16px;
             }
 
             .btn {
                 min-height: 38px;
-                border-radius: 9px;
+                border-radius: 10px;
                 font-size: 0.86rem;
             }
 
@@ -275,13 +296,13 @@
 
             .btn-sm {
                 min-height: 32px;
-                border-radius: 7px;
+                border-radius: 8px;
                 font-size: 0.78rem;
             }
 
             .form-control, .form-select {
                 min-height: 38px;
-                border-radius: 9px;
+                border-radius: 10px;
                 font-size: 0.88rem;
             }
 
@@ -291,17 +312,15 @@
             }
 
             h4.app-title {
-                font-size: 1.08rem;
+                font-size: 1.1rem;
             }
 
             h5.panel-title {
-                font-size: 0.95rem;
+                font-size: 0.98rem;
             }
 
             .quick-nav {
                 gap: 6px;
-                margin-top: 0.6rem !important;
-                padding-top: 0.6rem !important;
             }
 
             .quick-nav .btn {
@@ -336,6 +355,7 @@
 
             .no-print,
             #loginSection,
+            .home-hero,
             #guruQuickNav,
             #adminQuickNav,
             #subAdminPassword,
@@ -348,10 +368,12 @@
                 padding: 0 !important;
             }
 
-            .card {
+            .card, .home-shell, .home-sheet {
                 border: none !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
+                margin-top: 0 !important;
+                padding: 0 !important;
             }
 
             #printHeader {
@@ -393,7 +415,7 @@
 
 <div class="container py-3 py-md-4" style="max-width: 920px;">
 
-    <!-- HALAMAN LOGIN AWAL (LAYOUT MENGADAPTASI REFERENSI) -->
+    <!-- HALAMAN LOGIN AWAL -->
     <div id="loginSection" class="auth-shell shadow-sm mx-auto mt-1 mt-md-3">
 
         <!-- LAYAR 1: WELCOME CARD -->
@@ -443,7 +465,7 @@
                 </div>
                 <h4 class="fw-bold mb-1 app-title">Masuk Akun</h4>
                 <p class="small mb-0" style="color: rgba(255,255,255,0.9);">
-                    Masuk pakai username atau email pribadi pengajar TPQ Al Muhajirin.
+                    Masuk pakai username &amp; password atau langsung pakai email pribadi.
                 </p>
             </div>
 
@@ -452,7 +474,7 @@
 
                 <form id="formLogin">
                     <div class="mb-2">
-                        <input type="text" id="loginUsername" class="form-control pill-input" placeholder="Username atau Email" autocomplete="username" required>
+                        <input type="text" id="loginUsername" class="form-control pill-input" placeholder="Username" autocomplete="username" required>
                     </div>
 
                     <div class="mb-2">
@@ -473,22 +495,24 @@
                     <button type="submit" class="btn btn-dark-pill w-100 mb-3">Masuk</button>
                 </form>
 
-                <!-- Opsi Masuk Cepat Email Pribadi (Layout Kartu Baris Seperti Referensi) -->
-                <div class="pt-2 border-top" style="border-color: var(--pink-soft) !important;">
-                    <div class="text-center small text-muted mb-2">Atau masuk cepat dengan email</div>
-                    <div class="input-group mb-2">
-                        <input type="email" id="loginEmailCepat" class="form-control" style="min-height: 38px; font-size: 0.85rem; border-radius: 12px 0 0 12px;" placeholder="nama@email.com">
-                        <button type="button" class="btn btn-pink btn-sm fw-semibold px-3" style="border-radius: 0 12px 12px 0;" onclick="masukCepatEmail()">
-                            Masuk Email
-                        </button>
-                    </div>
-                    <button type="button" class="social-row-btn" onclick="fokusEmailCepat()">
+                <!-- Login Khusus Email Pribadi (Tanpa Username/Password) -->
+                <div class="pt-3 border-top" style="border-color: var(--pink-soft) !important;">
+                    <button type="button" class="social-row-btn mb-2" onclick="togglePanelEmailLogin()">
                         <span class="d-inline-flex align-items-center gap-2">
-                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 24px; height: 24px; background-color: var(--pink-soft); color: var(--pink-primary); font-size: 0.8rem;">@</span>
-                            <span>Lanjutkan dengan Email Pribadi</span>
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold" style="width: 26px; height: 26px; background-color: var(--pink-soft); color: var(--pink-primary); font-size: 0.85rem;">@</span>
+                            <span>Masuk dengan Email Pribadi</span>
                         </span>
                         <span style="color: var(--pink-primary);">&rarr;</span>
                     </button>
+
+                    <div id="panelEmailLogin" class="p-3 rounded-4 d-none" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
+                        <div class="mb-2">
+                            <input type="email" id="loginEmailPribadi" class="form-control pill-input bg-white" style="min-height: 38px; font-size: 0.85rem;" placeholder="Masukkan email pribadi">
+                        </div>
+                        <button type="button" class="btn btn-pink btn-sm w-100 fw-semibold" onclick="masukLangsungEmail()">
+                            Masuk Langsung
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -521,7 +545,7 @@
                         <input type="text" id="regUsername" class="form-control pill-input" placeholder="Username (huruf kecil, mis. rani)" required>
                     </div>
                     <div class="mb-2">
-                        <input type="email" id="regEmail" class="form-control pill-input" placeholder="Email Pribadi (opsional, untuk login cepat)">
+                        <input type="email" id="regEmail" class="form-control pill-input" placeholder="Email Pribadi (opsional)">
                     </div>
                     <div class="row g-2 mb-3">
                         <div class="col-7">
@@ -540,35 +564,40 @@
         </div>
     </div>
 
-    <!-- APLIKASI UTAMA (SETELAH LOGIN) -->
+    <!-- BERANDA / APLIKASI UTAMA (SETELAH LOGIN) -->
     <div id="appSection" class="d-none">
-        <div class="card shadow-sm p-3 mb-3 mb-md-4 no-print">
-            <div class="d-flex justify-content-between align-items-center gap-2">
-                <div class="min-w-0">
-                    <h5 class="fw-bold mb-0 panel-title text-truncate">Absensi Guru Mengajar TPQ Al Muhajirin</h5>
-                    <small class="text-muted d-block text-truncate">
-                        Login sebagai: <span id="badgeUser" class="fw-semibold" style="color: var(--pink-primary);"></span>
-                    </small>
-                </div>
-                <div class="d-flex gap-2 flex-shrink-0">
-                    <button type="button" id="btnInstallApp" class="btn btn-outline-pink btn-sm fw-semibold px-3 d-none" onclick="installPWA()">Install App</button>
-                    <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="logout()">Keluar</button>
+        <div class="home-shell shadow-sm mb-3 mb-md-4 no-print">
+            <div class="home-hero">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div class="min-w-0">
+                        <span class="badge bg-white mb-2 px-3 py-1" style="color: var(--pink-primary); border-radius: 999px;">Senin – Kamis</span>
+                        <h5 class="fw-bold mb-1 panel-title text-truncate">Absensi Guru Mengajar TPQ Al Muhajirin</h5>
+                        <div class="small text-truncate" style="color: rgba(255,255,255,0.95);">
+                            Pengajar: <span id="badgeUser" class="fw-bold"></span>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 flex-shrink-0">
+                        <button type="button" id="btnInstallApp" class="btn btn-light-pill btn-sm px-3 d-none" onclick="installPWA()">Install</button>
+                        <button type="button" class="btn btn-dark-pill btn-sm px-3" onclick="logout()">Keluar</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Tombol Menu Guru (Laptop & HP) -->
-            <div id="guruQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
-                <button type="button" id="btnNavAbsen" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('absen')">Form Absen</button>
-                <button type="button" id="btnNavRiwayat" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('riwayat')">Riwayat Saya</button>
-                <button type="button" id="btnNavPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('password')">Ganti Password</button>
-                <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setTanggalHariIni()">Hari Ini</button>
-            </div>
+            <div class="home-sheet">
+                <!-- Tombol Menu Guru (Laptop & HP) -->
+                <div id="guruQuickNav" class="quick-nav d-none">
+                    <button type="button" id="btnNavAbsen" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('absen')">Form Absen</button>
+                    <button type="button" id="btnNavRiwayat" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('riwayat')">Riwayat Saya</button>
+                    <button type="button" id="btnNavPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuGuru('password')">Ganti Password</button>
+                    <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setTanggalHariIni()">Hari Ini</button>
+                </div>
 
-            <!-- Tombol Menu Admin (Laptop & HP) -->
-            <div id="adminQuickNav" class="quick-nav mt-3 pt-3 border-top d-none" style="border-color: var(--pink-soft) !important;">
-                <button type="button" id="btnAdminKehadiran" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('kehadiran')">Daftar Kehadiran</button>
-                <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Akun &amp; Password</button>
-                <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setFilterBulanIni()">Bulan Ini</button>
+                <!-- Tombol Menu Admin (Laptop & HP) -->
+                <div id="adminQuickNav" class="quick-nav d-none">
+                    <button type="button" id="btnAdminKehadiran" class="btn btn-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('kehadiran')">Daftar Kehadiran</button>
+                    <button type="button" id="btnAdminPassword" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="gantiMenuAdmin('password')">Kelola Akun &amp; Password</button>
+                    <button type="button" class="btn btn-outline-pink btn-sm fw-semibold px-3" onclick="setFilterBulanIni()">Bulan Ini</button>
+                </div>
             </div>
         </div>
 
@@ -611,7 +640,7 @@
                             <input type="text" id="catatanAbsen" class="form-control" placeholder="Contoh: Jilid 3 / Badal kelas">
                         </div>
 
-                        <button type="submit" class="btn btn-pink w-100 fw-semibold">
+                        <button type="submit" class="btn btn-dark-pill w-100">
                             Tandai Kehadiran
                         </button>
                     </form>
@@ -818,7 +847,7 @@
                     <div id="passwordAlert"></div>
 
                     <!-- Form Buat Akun Baru -->
-                    <div class="p-3 rounded-3 mb-4" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
+                    <div class="p-3 rounded-4 mb-4" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
                         <div class="fw-semibold small mb-2" style="color: var(--pink-text);">Tambah Akun Guru / Pengajar Baru</div>
                         <form id="formBuatAkun" class="row g-2 align-items-end">
                             <div class="col-12 col-md-3">
@@ -884,16 +913,16 @@
 <!-- MODAL LUPA PASSWORD -->
 <div class="modal fade" id="modalLupaPassword" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
-        <div class="modal-content" style="border-radius: 16px; border: 1px solid var(--pink-soft);">
+        <div class="modal-content" style="border-radius: 20px; border: 1px solid var(--pink-soft);">
             <div class="modal-header" style="background-color: var(--pink-soft); color: var(--pink-text);">
                 <h6 class="modal-title fw-bold mb-0">Bantuan Lupa Password</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-4">
                 <p class="small text-muted mb-3">
-                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Kelola Akun &amp; Password</b> atau masuk cepat pakai <b>Email Pribadi</b>.
+                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Kelola Akun &amp; Password</b> atau masuk langsung pakai <b>Email Pribadi</b>.
                 </p>
-                <div class="p-3 rounded-3 mb-3" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
+                <div class="p-3 rounded-4 mb-3" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
                     <div class="small fw-semibold mb-2">Reset Darurat Password Admin (Ervi)</div>
                     <div id="resetDaruratAlert"></div>
                     <div class="mb-2">
@@ -920,7 +949,7 @@
 <!-- MODAL EDIT DATA ABSENSI (ADMIN) -->
 <div class="modal fade" id="modalEditAbsen" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
-        <div class="modal-content" style="border-radius: 16px; border: 1px solid var(--pink-soft);">
+        <div class="modal-content" style="border-radius: 20px; border: 1px solid var(--pink-soft);">
             <div class="modal-header" style="background-color: var(--pink-soft); color: var(--pink-text);">
                 <h6 class="modal-title fw-bold mb-0">Edit Data Kehadiran</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
@@ -1000,9 +1029,13 @@
         document.getElementById("registerAlert").innerHTML = "";
     }
 
-    function fokusEmailCepat() {
-        const el = document.getElementById("loginEmailCepat");
-        if (el) el.focus();
+    function togglePanelEmailLogin() {
+        const panel = document.getElementById("panelEmailLogin");
+        if (!panel) return;
+        panel.classList.toggle("d-none");
+        if (!panel.classList.contains("d-none")) {
+            document.getElementById("loginEmailPribadi")?.focus();
+        }
     }
 
     function getExtraAccounts() {
@@ -1044,11 +1077,11 @@
         return null;
     }
 
-    function masukCepatEmail() {
-        const emailVal = document.getElementById("loginEmailCepat").value.trim().toLowerCase();
+    function masukLangsungEmail() {
+        const emailVal = document.getElementById("loginEmailPribadi").value.trim().toLowerCase();
         if (!emailVal || !emailVal.includes("@")) {
             document.getElementById("loginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Masukkan alamat email pribadi yang valid.</div>
+                <div class="alert alert-danger py-2 small">Masukkan email pribadi yang valid.</div>
             `;
             return;
         }
@@ -1420,21 +1453,14 @@
 
     document.getElementById("formLogin").addEventListener("submit", function(e) {
         e.preventDefault();
-        const rawInput = document.getElementById("loginUsername").value.trim().toLowerCase();
+        const uname = document.getElementById("loginUsername").value.trim().toLowerCase();
         const pinInput = document.getElementById("loginPin").value.trim();
-
-        let uname = rawInput;
-        if (rawInput.includes("@")) {
-            const byEmail = findAccountByEmail(rawInput);
-            if (byEmail) uname = byEmail.username;
-        }
-
         const akun = getAllAccounts()[uname];
         const passwordAktif = getActivePassword(uname);
 
         if (!akun || pinInput !== passwordAktif) {
             document.getElementById("loginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Username/email atau password tidak sesuai.</div>
+                <div class="alert alert-danger py-2 small">Username atau password tidak sesuai.</div>
             `;
             return;
         }
@@ -1450,7 +1476,7 @@
         document.getElementById("loginSection").classList.add("d-none");
         document.getElementById("appSection").classList.remove("d-none");
 
-        // Tampilkan Nama Ustadzah / Pengajar saja di beranda (bukan email)
+        // Hanya tampilkan Nama Ustadzah / Pengajar saja di beranda
         const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
         document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}`;
 
