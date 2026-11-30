@@ -145,26 +145,80 @@
         }
 
         @media (max-width: 576px) {
+            body {
+                font-size: 0.88rem;
+            }
+
             .container {
-                padding-left: 14px;
-                padding-right: 14px;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .card {
+                border-radius: 14px;
             }
 
             .card-body {
-                padding: 1.15rem !important;
+                padding: 0.95rem !important;
+            }
+
+            .btn {
+                min-height: 38px;
+                border-radius: 9px;
+                font-size: 0.86rem;
+            }
+
+            .btn-sm {
+                min-height: 32px;
+                border-radius: 7px;
+                font-size: 0.78rem;
+            }
+
+            .form-control, .form-select {
+                min-height: 38px;
+                border-radius: 9px;
+                font-size: 0.88rem;
+            }
+
+            .form-label {
+                font-size: 0.82rem;
+                margin-bottom: 0.25rem;
             }
 
             h4.app-title {
-                font-size: 1.2rem;
+                font-size: 1.08rem;
             }
 
             h5.panel-title {
-                font-size: 1.05rem;
+                font-size: 0.95rem;
+            }
+
+            .quick-nav {
+                gap: 6px;
+                margin-top: 0.6rem !important;
+                padding-top: 0.6rem !important;
             }
 
             .quick-nav .btn {
-                flex: 1 1 calc(50% - 4px);
-                font-size: 0.85rem;
+                flex: 1 1 calc(50% - 3px);
+                font-size: 0.78rem;
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+
+            .table thead th {
+                font-size: 0.76rem;
+                padding: 7px 8px;
+            }
+
+            .table td {
+                font-size: 0.8rem;
+                padding: 7px 8px;
+            }
+
+            .chip-guru {
+                padding: 4px 9px;
+                font-size: 0.76rem;
             }
         }
 
@@ -820,8 +874,7 @@
             username: profilKey,
             name: akun.name,
             role: akun.role,
-            loginMethod: "google",
-            googleEmail: emailInput
+            loginMethod: "google"
         };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
         if (loginGoogleModalInstance) loginGoogleModalInstance.hide();
@@ -991,8 +1044,7 @@
         document.getElementById("appSection").classList.remove("d-none");
 
         const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
-        const suffixGoogle = sesi.loginMethod === "google" && sesi.googleEmail ? ` · ${sesi.googleEmail}` : "";
-        document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}${suffixGoogle}`;
+        document.getElementById("badgeUser").textContent = `${sesi.name} · ${labelRole}`;
 
         if (sesi.role === "admin") {
             document.getElementById("guruQuickNav").classList.add("d-none");
