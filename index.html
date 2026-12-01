@@ -176,12 +176,24 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 3px;
             min-height: 44px;
         }
 
         .mobile-bottom-nav .nav-btn.is-active {
             background-color: var(--pink-soft);
             color: var(--pink-primary);
+        }
+
+        .mobile-bottom-nav .nav-icon {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
         }
 
         @media (max-width: 767.98px) {
@@ -309,42 +321,80 @@
 
 <div class="container py-3 py-md-4" style="max-width: 960px;">
 
-    <!-- HALAMAN LOGIN & BUAT AKUN -->
+    <!-- HALAMAN AWAL: BUAT AKUN DULU / MASUK -->
     <div id="loginSection" class="card shadow-sm mx-auto mt-1 mt-md-3" style="max-width: 430px;">
         <div class="card-body p-4">
             <div class="text-center mb-3">
                 <h5 class="fw-bold mb-1">TPQ Al Muhajirin</h5>
-                <p class="text-muted small mb-0">Masuk ke akun pengajar atau buat akun baru</p>
+                <p class="text-muted small mb-0">Buat akun baru atau masuk dengan email / username &amp; password</p>
             </div>
 
-            <!-- Tab Masuk / Buat Akun -->
+            <!-- Tab Buat Akun (Aktif di Awal) / Masuk -->
             <ul class="nav nav-pills nav-fill gap-1 p-1 mb-3 rounded-3" style="background-color: var(--pink-bg);">
                 <li class="nav-item">
-                    <button type="button" id="tabAuthMasuk" class="nav-link active btn-sm fw-semibold" style="background-color: var(--pink-primary); color: #fff; border-radius: 8px;" onclick="gantiTabAuth('masuk')">
-                        Masuk
+                    <button type="button" id="tabAuthDaftar" class="nav-link active btn-sm fw-semibold" style="background-color: var(--pink-primary); color: #fff; border-radius: 8px;" onclick="gantiTabAuth('daftar')">
+                        Buat Akun
                     </button>
                 </li>
                 <li class="nav-item">
-                    <button type="button" id="tabAuthDaftar" class="nav-link btn-sm fw-semibold" style="color: var(--pink-text); border-radius: 8px;" onclick="gantiTabAuth('daftar')">
-                        Buat Akun
+                    <button type="button" id="tabAuthMasuk" class="nav-link btn-sm fw-semibold" style="color: var(--pink-text); border-radius: 8px;" onclick="gantiTabAuth('masuk')">
+                        Masuk
                     </button>
                 </li>
             </ul>
 
-            <!-- Panel Masuk -->
-            <div id="panelAuthMasuk">
-                <div id="loginAlert"></div>
+            <!-- Panel Buat Akun Baru -->
+            <div id="panelAuthDaftar">
+                <div id="registerAlert"></div>
 
-                <form id="formLogin" class="mb-3">
+                <form id="formDaftarMandiri">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold mb-1">Nama Lengkap</label>
+                        <input type="text" id="regNama" class="form-control" placeholder="Masukkan nama kamu" required>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold mb-1">Email</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="nama@email.com" required>
+                    </div>
                     <div class="mb-2">
                         <label class="form-label small fw-semibold mb-1">Username</label>
-                        <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username" autocomplete="username" required>
+                        <input type="text" id="regUsername" class="form-control" placeholder="Buat username kamu" required>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label small fw-semibold mb-1">Password</label>
+                            <input type="password" id="regPassword" class="form-control" placeholder="Buat password (min. 4 kar.)" minlength="4" required>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small fw-semibold mb-1">Peran</label>
+                            <select id="regRole" class="form-select">
+                                <option value="user">Guru</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-pink w-100">Buat Akun &amp; Masuk</button>
+                </form>
+
+                <button type="button" id="btnInstallLoginDaftar" class="btn btn-outline-pink w-100 mt-2 d-none" onclick="installPWA()">
+                    Install Aplikasi di Perangkat
+                </button>
+            </div>
+
+            <!-- Panel Masuk (Email atau Username + Password) -->
+            <div id="panelAuthMasuk" class="d-none">
+                <div id="loginAlert"></div>
+
+                <form id="formLogin">
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold mb-1">Email atau Username</label>
+                        <input type="text" id="loginIdentifier" class="form-control" placeholder="Masukkan email atau username kamu" autocomplete="username" required>
                     </div>
 
                     <div class="mb-2">
                         <label class="form-label small fw-semibold mb-1">Password</label>
                         <div class="input-group">
-                            <input type="password" id="loginPin" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
+                            <input type="password" id="loginPin" class="form-control" placeholder="Masukkan password kamu" autocomplete="current-password" required>
                             <button type="button" class="btn btn-outline-pink btn-sm px-3" id="togglePinBtn" onclick="togglePinVisibility()">Lihat</button>
                         </div>
                     </div>
@@ -358,51 +408,9 @@
                     <button type="submit" class="btn btn-pink w-100">Masuk</button>
                 </form>
 
-                <!-- Masuk Langsung Pakai Email Pribadi (Tanpa Username/Password) -->
-                <div class="pt-3 border-top" style="border-color: var(--pink-soft) !important;">
-                    <label class="form-label small fw-semibold mb-1">Atau Masuk Langsung dengan Email Pribadi</label>
-                    <div class="input-group mb-2">
-                        <input type="email" id="loginEmailPribadi" class="form-control" placeholder="nama@email.com">
-                        <button type="button" class="btn btn-outline-pink btn-sm px-3" onclick="masukLangsungEmail()">Masuk Email</button>
-                    </div>
-                    <button type="button" id="btnInstallLogin" class="btn btn-outline-pink w-100 mt-1 d-none" onclick="installPWA()">
-                        Install Aplikasi di Perangkat
-                    </button>
-                </div>
-            </div>
-
-            <!-- Panel Buat Akun Baru -->
-            <div id="panelAuthDaftar" class="d-none">
-                <div id="registerAlert"></div>
-
-                <form id="formDaftarMandiri">
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Nama Ustadzah / Pengajar</label>
-                        <input type="text" id="regNama" class="form-control" placeholder="Contoh: Ustadzah Rani" required>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Username</label>
-                        <input type="text" id="regUsername" class="form-control" placeholder="Contoh: rani" required>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label small fw-semibold mb-1">Email Pribadi (Opsional)</label>
-                        <input type="email" id="regEmail" class="form-control" placeholder="Untuk masuk cepat tanpa password">
-                    </div>
-                    <div class="row g-2 mb-3">
-                        <div class="col-7">
-                            <label class="form-label small fw-semibold mb-1">Password</label>
-                            <input type="password" id="regPassword" class="form-control" placeholder="Min. 3 karakter" minlength="3" required>
-                        </div>
-                        <div class="col-5">
-                            <label class="form-label small fw-semibold mb-1">Peran</label>
-                            <select id="regRole" class="form-select">
-                                <option value="user">Guru</option>
-                                <option value="admin">Admin</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-pink w-100">Buat Akun &amp; Masuk</button>
-                </form>
+                <button type="button" id="btnInstallLogin" class="btn btn-outline-pink w-100 mt-2 d-none" onclick="installPWA()">
+                    Install Aplikasi di Perangkat
+                </button>
             </div>
         </div>
     </div>
@@ -410,9 +418,9 @@
     <!-- BERANDA / APLIKASI UTAMA (SETELAH LOGIN) -->
     <div id="appSection" class="d-none">
 
-        <!-- Ringkasan Profil Singkat di HP (Hanya Nama Ustadzah/Pengajar, Tanpa Email) -->
+        <!-- Ringkasan Profil Singkat di HP (Hanya Nama & Peran, Tanpa Email) -->
         <div class="d-flex d-sm-none justify-content-between align-items-center mb-2 px-1 no-print">
-            <span class="small text-muted">Pengajar: <strong style="color: var(--pink-primary);" id="badgeUserMobile">-</strong></span>
+            <span class="small text-muted">Akun: <strong style="color: var(--pink-primary);" id="badgeUserMobile">-</strong></span>
             <span class="badge badge-pink">Senin – Kamis</span>
         </div>
 
@@ -524,11 +532,11 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Password Baru</label>
-                            <input type="password" id="passGuruBaru" class="form-control" placeholder="Minimal 3 karakter" minlength="3" autocomplete="new-password" required>
+                            <input type="password" id="passGuruBaru" class="form-control" placeholder="Minimal 4 karakter" minlength="4" autocomplete="new-password" required>
                         </div>
                         <div class="mb-4">
                             <label class="form-label fw-semibold">Konfirmasi Password Baru</label>
-                            <input type="password" id="passGuruKonfirmasi" class="form-control" placeholder="Ulangi password baru" minlength="3" autocomplete="new-password" required>
+                            <input type="password" id="passGuruKonfirmasi" class="form-control" placeholder="Ulangi password baru" minlength="4" autocomplete="new-password" required>
                         </div>
                         <button type="submit" class="btn btn-pink w-100">
                             Simpan Password Baru
@@ -691,15 +699,15 @@
                         <form id="formBuatAkun" class="row g-2 align-items-end">
                             <div class="col-12 col-md-3">
                                 <label class="form-label small fw-semibold mb-1">Nama Tampilan</label>
-                                <input type="text" id="akunBaruNama" class="form-control" placeholder="Contoh: Ustadzah Rani" required>
+                                <input type="text" id="akunBaruNama" class="form-control" placeholder="Nama lengkap" required>
                             </div>
                             <div class="col-6 col-md-2">
                                 <label class="form-label small fw-semibold mb-1">Username</label>
-                                <input type="text" id="akunBaruUsername" class="form-control" placeholder="rani" required>
+                                <input type="text" id="akunBaruUsername" class="form-control" placeholder="username" required>
                             </div>
                             <div class="col-6 col-md-2">
                                 <label class="form-label small fw-semibold mb-1">Password</label>
-                                <input type="text" id="akunBaruPassword" class="form-control" placeholder="Min. 3 kar." minlength="3" value="1111" required>
+                                <input type="text" id="akunBaruPassword" class="form-control" placeholder="Min. 4 kar." minlength="4" required>
                             </div>
                             <div class="col-6 col-md-2">
                                 <label class="form-label small fw-semibold mb-1">Peran</label>
@@ -722,7 +730,7 @@
                         </div>
                         <div class="col-12 col-md-5">
                             <label class="form-label small fw-semibold mb-1">Password Baru</label>
-                            <input type="text" id="passwordBaru" class="form-control" placeholder="Buat password baru (min. 3 karakter)" minlength="3" required>
+                            <input type="text" id="passwordBaru" class="form-control" placeholder="Buat password baru (min. 4 karakter)" minlength="4" required>
                         </div>
                         <div class="col-12 col-md-3">
                             <button type="submit" class="btn btn-pink w-100">Simpan Password</button>
@@ -749,20 +757,37 @@
 
 </div>
 
-<!-- BOTTOM NAV KHUSUS HP (SEPERTI APLIKASI MOBILE) -->
+<!-- BOTTOM NAV KHUSUS HP -->
 <nav id="mobileBottomNav" class="mobile-bottom-nav d-flex d-md-none no-print d-none">
     <!-- Nav Guru -->
     <div id="guruMobileNav" class="d-flex w-100 d-none">
         <button type="button" id="mBtnGuruAbsen" class="nav-btn is-active" onclick="gantiMenuGuru('absen')">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
             <span>Absen</span>
         </button>
         <button type="button" id="mBtnGuruRiwayat" class="nav-btn" onclick="gantiMenuGuru('riwayat')">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
             <span>Riwayat</span>
         </button>
         <button type="button" id="mBtnGuruPass" class="nav-btn" onclick="gantiMenuGuru('password')">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
             <span>Sandi</span>
         </button>
         <button type="button" class="nav-btn" onclick="setTanggalHariIni()">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
             <span>Hari Ini</span>
         </button>
     </div>
@@ -770,12 +795,27 @@
     <!-- Nav Admin -->
     <div id="adminMobileNav" class="d-flex w-100 d-none">
         <button type="button" id="mBtnAdminKehadiran" class="nav-btn is-active" onclick="gantiMenuAdmin('kehadiran')">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
             <span>Kehadiran</span>
         </button>
         <button type="button" id="mBtnAdminPass" class="nav-btn" onclick="gantiMenuAdmin('password')">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6"/>
+                <path d="M22 11h-6"/>
+            </svg>
             <span>Akun &amp; Sandi</span>
         </button>
         <button type="button" class="nav-btn" onclick="setFilterBulanIni()">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
             <span>Bulan Ini</span>
         </button>
     </div>
@@ -786,32 +826,25 @@
     <div class="modal-dialog modal-dialog-centered mx-3 mx-sm-auto">
         <div class="modal-content" style="border-radius: 16px; border: 1px solid var(--pink-soft);">
             <div class="modal-header" style="background-color: var(--pink-soft); color: var(--pink-text);">
-                <h6 class="modal-title fw-bold mb-0">Bantuan Lupa Password</h6>
+                <h6 class="modal-title fw-bold mb-0">Setel Ulang Password Akun</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-4">
-                <p class="small text-muted mb-3">
-                    Jika lupa password akun guru, minta bantuan <b>Admin (Ervi)</b> untuk mereset password di menu <b>Akun &amp; Password</b> atau masuk langsung pakai <b>Email Pribadi</b>.
-                </p>
-                <div class="p-3 rounded-3 mb-3" style="background-color: var(--pink-bg); border: 1px solid var(--pink-soft);">
-                    <div class="small fw-semibold mb-2">Reset Darurat Password Admin (Ervi)</div>
-                    <div id="resetDaruratAlert"></div>
-                    <div class="mb-2">
-                        <label class="form-label small mb-1">Kode Pemulihan Admin</label>
-                        <input type="text" id="kodePemulihanAdmin" class="form-control" placeholder="Masukkan kode pemulihan">
-                        <div class="form-text small">Kode bawaan: <code>ALMUHAJIRIN-ADMIN</code></div>
-                    </div>
-                    <div class="mb-2">
-                        <label class="form-label small mb-1">Password Baru Admin (Ervi)</label>
-                        <input type="text" id="passwordBaruAdminDarurat" class="form-control" placeholder="Minimal 3 karakter">
-                    </div>
-                    <button type="button" class="btn btn-outline-pink btn-sm w-100" onclick="prosesResetDaruratAdmin()">
-                        Reset Password Admin
-                    </button>
+                <div id="resetDaruratAlert"></div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold mb-1">Email atau Username Terdaftar</label>
+                    <input type="text" id="resetIdentifier" class="form-control" placeholder="Masukkan email atau username akun">
                 </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold mb-1">Password Baru</label>
+                    <input type="password" id="passwordBaruReset" class="form-control" placeholder="Minimal 4 karakter" minlength="4">
+                </div>
+                <button type="button" class="btn btn-pink btn-sm w-100" onclick="prosesResetPasswordAkun()">
+                    Simpan Password Baru
+                </button>
             </div>
             <div class="modal-footer border-0 pt-0 px-4 pb-4">
-                <button type="button" class="btn btn-pink btn-sm w-100" data-bs-dismiss="modal">Tutup</button>
+                <button type="button" class="btn btn-outline-pink btn-sm w-100" data-bs-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>
@@ -862,17 +895,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    const AKUN_BAWAAN = {
-        "ervi":   { name: "Ervi",            role: "admin", pin: "1234", isDefault: true },
-        "inda":   { name: "Ustadzah Inda",   role: "user",  pin: "1111", isDefault: true },
-        "yuli":   { name: "Ustadzah Yuli",   role: "user",  pin: "1111", isDefault: true },
-        "dela":   { name: "Ustadzah Dela",   role: "user",  pin: "1111", isDefault: true },
-        "nadya":  { name: "Ustadzah Nadya",  role: "user",  pin: "1111", isDefault: true },
-        "aqilla": { name: "Ustadzah Aqilla", role: "user",  pin: "1111", isDefault: true }
-    };
-
-    const KODE_PEMULIHAN_ADMIN = "ALMUHAJIRIN-ADMIN";
-
     const NAMA_BULAN = {
         "01": "Januari", "02": "Februari", "03": "Maret", "04": "April",
         "05": "Mei", "06": "Juni", "07": "Juli", "08": "Agustus",
@@ -887,11 +909,9 @@
         4: "Kamis"
     };
 
-    const STORAGE_KEY = "data_absensi_tpq_almuhajirin_v2";
-    const SESSION_KEY = "sesi_login_tpq_almuhajirin_v2";
-    const PASSWORD_OVERRIDE_KEY = "password_custom_tpq_almuhajirin_v2";
-    const EXTRA_ACCOUNTS_KEY = "akun_tambahan_tpq_almuhajirin_v1";
-    const EMAIL_MAP_KEY = "email_akun_tpq_almuhajirin_v1";
+    const STORAGE_KEY = "data_absensi_tpq_almuhajirin_v3";
+    const SESSION_KEY = "sesi_login_tpq_almuhajirin_v3";
+    const ACCOUNTS_KEY = "akun_pengguna_tpq_almuhajirin_v3";
 
     let currentUser = null;
     let editModalInstance = null;
@@ -906,146 +926,99 @@
     }
 
     function gantiTabAuth(tab) {
-        const isMasuk = tab === "masuk";
-        document.getElementById("panelAuthMasuk").classList.toggle("d-none", !isMasuk);
-        document.getElementById("panelAuthDaftar").classList.toggle("d-none", isMasuk);
+        const isDaftar = tab === "daftar";
+        document.getElementById("panelAuthDaftar").classList.toggle("d-none", !isDaftar);
+        document.getElementById("panelAuthMasuk").classList.toggle("d-none", isDaftar);
 
-        const btnMasuk = document.getElementById("tabAuthMasuk");
         const btnDaftar = document.getElementById("tabAuthDaftar");
+        const btnMasuk = document.getElementById("tabAuthMasuk");
 
-        if (isMasuk) {
-            btnMasuk.classList.add("active");
-            btnMasuk.style.backgroundColor = "var(--pink-primary)";
-            btnMasuk.style.color = "#ffffff";
-            btnDaftar.classList.remove("active");
-            btnDaftar.style.backgroundColor = "transparent";
-            btnDaftar.style.color = "var(--pink-text)";
-        } else {
+        if (isDaftar) {
             btnDaftar.classList.add("active");
             btnDaftar.style.backgroundColor = "var(--pink-primary)";
             btnDaftar.style.color = "#ffffff";
             btnMasuk.classList.remove("active");
             btnMasuk.style.backgroundColor = "transparent";
             btnMasuk.style.color = "var(--pink-text)";
+        } else {
+            btnMasuk.classList.add("active");
+            btnMasuk.style.backgroundColor = "var(--pink-primary)";
+            btnMasuk.style.color = "#ffffff";
+            btnDaftar.classList.remove("active");
+            btnDaftar.style.backgroundColor = "transparent";
+            btnDaftar.style.color = "var(--pink-text)";
         }
         document.getElementById("loginAlert").innerHTML = "";
         document.getElementById("registerAlert").innerHTML = "";
     }
 
-    function getExtraAccounts() {
-        return JSON.parse(localStorage.getItem(EXTRA_ACCOUNTS_KEY)) || {};
+    function getAccounts() {
+        return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {};
     }
 
-    function saveExtraAccounts(obj) {
-        localStorage.setItem(EXTRA_ACCOUNTS_KEY, JSON.stringify(obj));
-    }
-
-    function getAllAccounts() {
-        return { ...AKUN_BAWAAN, ...getExtraAccounts() };
+    function saveAccounts(obj) {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(obj));
     }
 
     function getDaftarGuru() {
-        return Object.values(getAllAccounts())
+        return Object.values(getAccounts())
             .filter(u => u.role === "user")
             .map(u => u.name);
     }
 
-    function getEmailMap() {
-        return JSON.parse(localStorage.getItem(EMAIL_MAP_KEY)) || {};
-    }
+    function findAccountByEmailOrUsername(identifier) {
+        const key = String(identifier || "").trim().toLowerCase();
+        if (!key) return null;
+        const accounts = getAccounts();
 
-    function saveEmailMap(obj) {
-        localStorage.setItem(EMAIL_MAP_KEY, JSON.stringify(obj));
-    }
+        if (accounts[key]) {
+            return { username: key, ...accounts[key] };
+        }
 
-    function findAccountByEmail(email) {
-        const normalized = String(email || "").trim().toLowerCase();
-        if (!normalized) return null;
-        const emailMap = getEmailMap();
-        const all = getAllAccounts();
-        for (const [uname, mappedEmail] of Object.entries(emailMap)) {
-            if (String(mappedEmail).toLowerCase() === normalized && all[uname]) {
-                return { username: uname, ...all[uname] };
+        for (const [uname, acc] of Object.entries(accounts)) {
+            if (String(acc.email || "").toLowerCase() === key) {
+                return { username: uname, ...acc };
             }
         }
         return null;
     }
 
-    function masukLangsungEmail() {
-        const emailVal = document.getElementById("loginEmailPribadi").value.trim().toLowerCase();
-        if (!emailVal || !emailVal.includes("@")) {
-            document.getElementById("loginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Masukkan email pribadi yang valid.</div>
-            `;
-            return;
-        }
-
-        let matched = findAccountByEmail(emailVal);
-        if (!matched) {
-            const prefix = emailVal.split("@")[0].replace(/[^a-z0-9]/gi, "").toLowerCase() || "pengajar";
-            const all = getAllAccounts();
-            let uname = prefix;
-            let counter = 1;
-            while (all[uname]) {
-                uname = `${prefix}${counter++}`;
-            }
-
-            const namaTampil = prefix.charAt(0).toUpperCase() + prefix.slice(1);
-            const extra = getExtraAccounts();
-            extra[uname] = {
-                name: namaTampil,
-                role: "user",
-                pin: "1111",
-                isDefault: false
-            };
-            saveExtraAccounts(extra);
-
-            const emailMap = getEmailMap();
-            emailMap[uname] = emailVal;
-            saveEmailMap(emailMap);
-
-            matched = { username: uname, ...extra[uname] };
-            refreshAccountUI();
-        }
-
-        const sesi = { username: matched.username, name: matched.name, role: matched.role };
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
-        bukaAplikasi(sesi);
-    }
-
     document.getElementById("formDaftarMandiri").addEventListener("submit", function(e) {
         e.preventDefault();
         const nama = document.getElementById("regNama").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const rawUname = document.getElementById("regUsername").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
-        const emailVal = document.getElementById("regEmail").value.trim().toLowerCase();
-        const pin = document.getElementById("regPassword").value.trim();
+        const password = document.getElementById("regPassword").value.trim();
         const role = document.getElementById("regRole").value === "admin" ? "admin" : "user";
         const alertEl = document.getElementById("registerAlert");
 
-        if (!nama || !rawUname || pin.length < 3) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Lengkapi nama, username, dan password (minimal 3 karakter).</div>`;
+        if (!nama || !email || !rawUname || password.length < 4) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Lengkapi nama, email, username, dan password (minimal 4 karakter).</div>`;
             return;
         }
 
-        const all = getAllAccounts();
-        if (all[rawUname]) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Username <code>${rawUname}</code> sudah terdaftar.</div>`;
+        const accounts = getAccounts();
+        if (accounts[rawUname]) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Username <code>${rawUname}</code> sudah digunakan.</div>`;
             return;
         }
 
-        const extra = getExtraAccounts();
-        extra[rawUname] = { name: nama, role, pin, isDefault: false };
-        saveExtraAccounts(extra);
-
-        if (emailVal) {
-            const emailMap = getEmailMap();
-            emailMap[rawUname] = emailVal;
-            saveEmailMap(emailMap);
+        const emailSudahAda = Object.values(accounts).some(acc => String(acc.email || "").toLowerCase() === email);
+        if (emailSudahAda) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Email tersebut sudah terdaftar. Silakan masuk di tab <b>Masuk</b>.</div>`;
+            return;
         }
 
+        accounts[rawUname] = {
+            name: nama,
+            email,
+            role,
+            password
+        };
+        saveAccounts(accounts);
         refreshAccountUI();
-        document.getElementById("formDaftarMandiri").reset();
 
+        document.getElementById("formDaftarMandiri").reset();
         const sesi = { username: rawUname, name: nama, role };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
         bukaAplikasi(sesi);
@@ -1054,6 +1027,7 @@
     window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
+        document.getElementById("btnInstallLoginDaftar")?.classList.remove("d-none");
         document.getElementById("btnInstallLogin")?.classList.remove("d-none");
         document.getElementById("btnInstallApp")?.classList.remove("d-none");
     });
@@ -1063,12 +1037,14 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
+        document.getElementById("btnInstallLoginDaftar")?.classList.add("d-none");
         document.getElementById("btnInstallLogin")?.classList.add("d-none");
         document.getElementById("btnInstallApp")?.classList.add("d-none");
     }
 
     window.addEventListener("appinstalled", () => {
         deferredInstallPrompt = null;
+        document.getElementById("btnInstallLoginDaftar")?.classList.add("d-none");
         document.getElementById("btnInstallLogin")?.classList.add("d-none");
         document.getElementById("btnInstallApp")?.classList.add("d-none");
     });
@@ -1077,23 +1053,6 @@
         window.addEventListener("load", () => {
             navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
-    }
-
-    function getCustomPasswords() {
-        return JSON.parse(localStorage.getItem(PASSWORD_OVERRIDE_KEY)) || {};
-    }
-
-    function saveCustomPasswords(obj) {
-        localStorage.setItem(PASSWORD_OVERRIDE_KEY, JSON.stringify(obj));
-    }
-
-    function getActivePassword(username) {
-        const custom = getCustomPasswords();
-        if (custom[username] && String(custom[username]).trim() !== "") {
-            return String(custom[username]);
-        }
-        const all = getAllAccounts();
-        return all[username] ? all[username].pin : "";
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -1121,27 +1080,30 @@
 
         const nama = document.getElementById("akunBaruNama").value.trim();
         const rawUname = document.getElementById("akunBaruUsername").value.trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
-        const pin = document.getElementById("akunBaruPassword").value.trim();
+        const password = document.getElementById("akunBaruPassword").value.trim();
         const role = document.getElementById("akunBaruRole").value === "admin" ? "admin" : "user";
         const alertEl = document.getElementById("passwordAlert");
 
-        if (!nama || !rawUname || pin.length < 3) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Lengkapi nama, username, dan password (minimal 3 karakter).</div>`;
+        if (!nama || !rawUname || password.length < 4) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Lengkapi nama, username, dan password (minimal 4 karakter).</div>`;
             return;
         }
 
-        const all = getAllAccounts();
-        if (all[rawUname]) {
+        const accounts = getAccounts();
+        if (accounts[rawUname]) {
             alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Username <code>${rawUname}</code> sudah digunakan.</div>`;
             return;
         }
 
-        const extra = getExtraAccounts();
-        extra[rawUname] = { name: nama, role, pin, isDefault: false };
-        saveExtraAccounts(extra);
+        accounts[rawUname] = {
+            name: nama,
+            email: "",
+            role,
+            password
+        };
+        saveAccounts(accounts);
 
         document.getElementById("formBuatAkun").reset();
-        document.getElementById("akunBaruPassword").value = "1111";
         refreshAccountUI();
 
         alertEl.innerHTML = `<div class="alert alert-success py-2 small">Akun baru <b>${nama}</b> (<code>${rawUname}</code>) berhasil dibuat.</div>`;
@@ -1149,31 +1111,32 @@
 
     function bukaModalLupaPassword() {
         document.getElementById("resetDaruratAlert").innerHTML = "";
-        document.getElementById("kodePemulihanAdmin").value = "";
-        document.getElementById("passwordBaruAdminDarurat").value = "";
+        document.getElementById("resetIdentifier").value = "";
+        document.getElementById("passwordBaruReset").value = "";
         if (lupaPasswordModalInstance) lupaPasswordModalInstance.show();
     }
 
-    function prosesResetDaruratAdmin() {
-        const kode = document.getElementById("kodePemulihanAdmin").value.trim();
-        const passBaru = document.getElementById("passwordBaruAdminDarurat").value.trim();
+    function prosesResetPasswordAkun() {
+        const identifier = document.getElementById("resetIdentifier").value.trim().toLowerCase();
+        const passBaru = document.getElementById("passwordBaruReset").value.trim();
         const alertEl = document.getElementById("resetDaruratAlert");
 
-        if (kode !== KODE_PEMULIHAN_ADMIN) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Kode pemulihan admin tidak sesuai.</div>`;
+        const matched = findAccountByEmailOrUsername(identifier);
+        if (!matched) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Akun dengan email atau username tersebut tidak ditemukan.</div>`;
             return;
         }
-        if (passBaru.length < 3) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password baru minimal 3 karakter.</div>`;
+        if (passBaru.length < 4) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password baru minimal 4 karakter.</div>`;
             return;
         }
 
-        const custom = getCustomPasswords();
-        custom["ervi"] = passBaru;
-        saveCustomPasswords(custom);
+        const accounts = getAccounts();
+        accounts[matched.username].password = passBaru;
+        saveAccounts(accounts);
+        refreshAccountUI();
 
-        alertEl.innerHTML = `<div class="alert alert-success py-2 small">Password akun <b>ervi</b> berhasil diperbarui secara otomatis!</div>`;
-        renderTabelPasswordAdmin();
+        alertEl.innerHTML = `<div class="alert alert-success py-2 small">Password akun <b>${matched.name}</b> berhasil diperbarui! Silakan masuk kembali.</div>`;
     }
 
     function isiPilihanFilterGuru() {
@@ -1247,8 +1210,9 @@
         const selectEl = document.getElementById("targetUsername");
         if (!selectEl) return;
         const currentVal = selectEl.value;
+        const accounts = getAccounts();
         selectEl.innerHTML = "";
-        Object.entries(getAllAccounts()).forEach(([uname, info]) => {
+        Object.entries(accounts).forEach(([uname, info]) => {
             const opt = document.createElement("option");
             opt.value = uname;
             opt.textContent = `${info.name} (${uname})`;
@@ -1263,8 +1227,13 @@
     function sinkronInputPasswordDipilih() {
         const selectEl = document.getElementById("targetUsername");
         const inputPass = document.getElementById("passwordBaru");
-        if (!selectEl || !inputPass || !selectEl.value) return;
-        inputPass.value = getActivePassword(selectEl.value);
+        if (!selectEl || !inputPass) return;
+        const accounts = getAccounts();
+        if (!selectEl.value || !accounts[selectEl.value]) {
+            inputPass.value = "";
+            return;
+        }
+        inputPass.value = accounts[selectEl.value].password || "";
     }
 
     function togglePinVisibility() {
@@ -1341,19 +1310,18 @@
 
     document.getElementById("formLogin").addEventListener("submit", function(e) {
         e.preventDefault();
-        const uname = document.getElementById("loginUsername").value.trim().toLowerCase();
+        const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
         const pinInput = document.getElementById("loginPin").value.trim();
-        const akun = getAllAccounts()[uname];
-        const passwordAktif = getActivePassword(uname);
+        const akun = findAccountByEmailOrUsername(identifier);
 
-        if (!akun || pinInput !== passwordAktif) {
+        if (!akun || pinInput !== akun.password) {
             document.getElementById("loginAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Username atau password tidak sesuai.</div>
+                <div class="alert alert-danger py-2 small">Email/username atau password tidak sesuai.</div>
             `;
             return;
         }
 
-        const sesi = { username: uname, name: akun.name, role: akun.role };
+        const sesi = { username: akun.username, name: akun.name, role: akun.role };
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesi));
         bukaAplikasi(sesi);
     });
@@ -1366,12 +1334,11 @@
         document.getElementById("topbarActions").classList.remove("d-none");
         document.getElementById("mobileBottomNav").classList.remove("d-none");
 
-        // Hanya tampilkan Nama Ustadzah / Pengajar saja (tanpa email)
         const labelRole = sesi.role === "admin" ? "Admin" : "Guru";
         const labelSingkat = `${sesi.name} · ${labelRole}`;
         document.getElementById("badgeUser").textContent = labelSingkat;
         document.getElementById("badgeUserMobile").textContent = labelSingkat;
-        document.getElementById("topbarSubtitle").textContent = `Pengajar: ${sesi.name} · Senin–Kamis`;
+        document.getElementById("topbarSubtitle").textContent = `${sesi.name} · Senin–Kamis`;
 
         if (sesi.role === "admin") {
             document.getElementById("guruDesktopNav").classList.add("d-none");
@@ -1401,7 +1368,7 @@
     function logout() {
         sessionStorage.removeItem(SESSION_KEY);
         currentUser = null;
-        document.getElementById("loginUsername").value = "";
+        document.getElementById("loginIdentifier").value = "";
         document.getElementById("loginPin").value = "";
         document.getElementById("loginPin").type = "password";
         document.getElementById("togglePinBtn").textContent = "Lihat";
@@ -1410,7 +1377,7 @@
         document.getElementById("topbarSubtitle").textContent = "Jadwal Aktif: Senin – Kamis";
         document.getElementById("appSection").classList.add("d-none");
         document.getElementById("loginSection").classList.remove("d-none");
-        gantiTabAuth("masuk");
+        gantiTabAuth("daftar");
     }
 
     const savedSession = sessionStorage.getItem(SESSION_KEY);
@@ -1446,14 +1413,15 @@
         const passBaru = document.getElementById("passGuruBaru").value.trim();
         const passKonfirmasi = document.getElementById("passGuruKonfirmasi").value.trim();
         const alertEl = document.getElementById("guruPasswordAlert");
-        const passwordAktif = getActivePassword(currentUser.username);
+        const accounts = getAccounts();
+        const akunAktif = accounts[currentUser.username];
 
-        if (passLama !== passwordAktif) {
+        if (!akunAktif || passLama !== akunAktif.password) {
             alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password saat ini tidak sesuai.</div>`;
             return;
         }
-        if (passBaru.length < 3) {
-            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password baru minimal 3 karakter.</div>`;
+        if (passBaru.length < 4) {
+            alertEl.innerHTML = `<div class="alert alert-danger py-2 small">Password baru minimal 4 karakter.</div>`;
             return;
         }
         if (passBaru !== passKonfirmasi) {
@@ -1461,72 +1429,50 @@
             return;
         }
 
-        const custom = getCustomPasswords();
-        custom[currentUser.username] = passBaru;
-        saveCustomPasswords(custom);
+        accounts[currentUser.username].password = passBaru;
+        saveAccounts(accounts);
 
         document.getElementById("formGantiPasswordGuru").reset();
         alertEl.innerHTML = `<div class="alert alert-success py-2 small">Password pribadi Anda berhasil diperbarui.</div>`;
     });
 
-    // Simpan / ganti password di bagian Admin langsung otomatis mengganti password aktif
     document.getElementById("formGantiPassword").addEventListener("submit", function(e) {
         e.preventDefault();
         if (!currentUser || currentUser.role !== "admin") return;
 
         const targetUser = document.getElementById("targetUsername").value;
         const passBaru = document.getElementById("passwordBaru").value.trim();
-        const all = getAllAccounts();
+        const accounts = getAccounts();
 
-        if (passBaru.length < 3) {
+        if (!accounts[targetUser] || passBaru.length < 4) {
             document.getElementById("passwordAlert").innerHTML = `
-                <div class="alert alert-danger py-2 small">Password minimal 3 karakter.</div>
+                <div class="alert alert-danger py-2 small">Password minimal 4 karakter.</div>
             `;
             return;
         }
 
-        const custom = getCustomPasswords();
-        custom[targetUser] = passBaru;
-        saveCustomPasswords(custom);
+        accounts[targetUser].password = passBaru;
+        saveAccounts(accounts);
 
         document.getElementById("passwordAlert").innerHTML = `
             <div class="alert alert-success py-2 small">
-                Password <b>${all[targetUser]?.name || targetUser}</b> (<code>${targetUser}</code>) otomatis terganti menjadi <code>${passBaru}</code>.
+                Password <b>${accounts[targetUser].name}</b> (<code>${targetUser}</code>) otomatis terganti.
             </div>
         `;
         renderTabelPasswordAdmin();
     });
 
-    function resetPasswordDefault(username) {
-        const all = getAllAccounts();
-        const custom = getCustomPasswords();
-        delete custom[username];
-        saveCustomPasswords(custom);
-        sinkronInputPasswordDipilih();
-        document.getElementById("passwordAlert").innerHTML = `
-            <div class="alert alert-info py-2 small">
-                Password <b>${all[username]?.name || username}</b> otomatis dikembalikan ke bawaan.
-            </div>
-        `;
-        renderTabelPasswordAdmin();
-    }
+    function hapusAkun(username) {
+        if (currentUser && currentUser.username === username) {
+            alert("Akun yang sedang dipakai login tidak bisa dihapus.");
+            return;
+        }
+        const accounts = getAccounts();
+        if (!accounts[username]) return;
+        if (!confirm(`Hapus akun ${accounts[username].name} (${username})?`)) return;
 
-    function hapusAkunTambahan(username) {
-        const extra = getExtraAccounts();
-        if (!extra[username]) return;
-        if (!confirm(`Hapus akun tambahan ${extra[username].name} (${username})?`)) return;
-
-        delete extra[username];
-        saveExtraAccounts(extra);
-
-        const customPass = getCustomPasswords();
-        delete customPass[username];
-        saveCustomPasswords(customPass);
-
-        const emailMap = getEmailMap();
-        delete emailMap[username];
-        saveEmailMap(emailMap);
-
+        delete accounts[username];
+        saveAccounts(accounts);
         refreshAccountUI();
         document.getElementById("passwordAlert").innerHTML = `
             <div class="alert alert-info py-2 small">Akun <code>${username}</code> berhasil dihapus.</div>
@@ -1536,26 +1482,24 @@
     function renderTabelPasswordAdmin() {
         const tbody = document.getElementById("tabelAkunPassword");
         if (!tbody) return;
-        const custom = getCustomPasswords();
-        const extra = getExtraAccounts();
+        const accounts = getAccounts();
         tbody.innerHTML = "";
 
-        Object.entries(getAllAccounts()).forEach(([uname, info]) => {
-            const aktif = getActivePassword(uname);
-            const isCustom = Boolean(custom[uname]);
-            const isExtra = Boolean(extra[uname]);
+        const entries = Object.entries(accounts);
+        if (entries.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Belum ada akun terdaftar.</td></tr>`;
+            return;
+        }
+
+        entries.forEach(([uname, info]) => {
             tbody.innerHTML += `
                 <tr>
                     <td><code>${uname}</code></td>
                     <td class="fw-semibold">${info.name} <span class="text-muted small">(${info.role === "admin" ? "Admin" : "Guru"})</span></td>
-                    <td>
-                        <code>${aktif}</code>
-                        ${isCustom ? `<span class="badge badge-pink ms-1">Diperbarui</span>` : `<span class="badge bg-light text-muted border ms-1">Bawaan</span>`}
-                    </td>
+                    <td><code>${info.password}</code></td>
                     <td class="text-nowrap">
                         <button type="button" class="btn btn-sm btn-outline-pink me-1" onclick="pilihAkunEditPass('${uname}')">Ubah</button>
-                        ${isCustom ? `<button type="button" class="btn btn-sm btn-outline-secondary me-1" onclick="resetPasswordDefault('${uname}')">Reset</button>` : ""}
-                        ${isExtra ? `<button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusAkunTambahan('${uname}')">Hapus</button>` : ""}
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="hapusAkun('${uname}')">Hapus</button>
                     </td>
                 </tr>
             `;
@@ -1687,6 +1631,8 @@
 
         if (!HARI_AKTIF[dayIndex]) {
             belumEl.innerHTML = `<span class="text-muted small">Bukan hari jadwal aktif (Senin–Kamis)</span>`;
+        } else if (daftarGuru.length === 0) {
+            belumEl.innerHTML = `<span class="text-muted small">Belum ada akun guru terdaftar</span>`;
         } else if (belumGuru.length === 0) {
             belumEl.innerHTML = `<span class="small fw-semibold" style="color: var(--pink-text);">Semua guru sudah absen</span>`;
         } else {
@@ -1718,39 +1664,44 @@
         const tbodyPrintRingkasan = document.getElementById("tabelPrintRingkasan");
         tbodyPrintRingkasan.innerHTML = "";
 
-        const guruUntukRingkasan = filterGuru ? [filterGuru] : daftarGuru;
+        if (daftarGuru.length === 0) {
+            chipContainer.innerHTML = `<span class="text-muted small">Belum ada akun guru terdaftar.</span>`;
+            tbodyPrintRingkasan.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-3">Belum ada akun guru terdaftar.</td></tr>`;
+        } else {
+            const guruUntukRingkasan = filterGuru ? [filterGuru] : daftarGuru;
 
-        daftarGuru.forEach(guru => {
-            const jumlahHadir = dataBulan.filter(item => item.nama === guru && item.status === "Hadir").length;
-            const isSelected = filterGuru === guru;
-            chipContainer.innerHTML += `
-                <button type="button"
-                    class="chip-guru"
-                    style="${isSelected ? 'background-color: var(--pink-primary); color: #fff; border-color: var(--pink-primary);' : ''}"
-                    onclick="filterByChipGuru('${guru}')">
-                    <span>${guru}</span>
-                    <span class="badge ${isSelected ? 'bg-white text-dark' : 'bg-white'}" style="${isSelected ? '' : 'color: var(--pink-primary);'}">${jumlahHadir}x</span>
-                </button>
-            `;
-        });
+            daftarGuru.forEach(guru => {
+                const jumlahHadir = dataBulan.filter(item => item.nama === guru && item.status === "Hadir").length;
+                const isSelected = filterGuru === guru;
+                chipContainer.innerHTML += `
+                    <button type="button"
+                        class="chip-guru"
+                        style="${isSelected ? 'background-color: var(--pink-primary); color: #fff; border-color: var(--pink-primary);' : ''}"
+                        onclick="filterByChipGuru('${guru}')">
+                        <span>${guru}</span>
+                        <span class="badge ${isSelected ? 'bg-white text-dark' : 'bg-white'}" style="${isSelected ? '' : 'color: var(--pink-primary);'}">${jumlahHadir}x</span>
+                    </button>
+                `;
+            });
 
-        guruUntukRingkasan.forEach(guru => {
-            const milikGuru = dataBulan.filter(item => item.nama === guru);
-            const hadir = milikGuru.filter(item => item.status === "Hadir").length;
-            const izin = milikGuru.filter(item => item.status === "Izin").length;
-            const sakit = milikGuru.filter(item => item.status === "Sakit").length;
-            const total = hadir + izin + sakit;
+            guruUntukRingkasan.forEach(guru => {
+                const milikGuru = dataBulan.filter(item => item.nama === guru);
+                const hadir = milikGuru.filter(item => item.status === "Hadir").length;
+                const izin = milikGuru.filter(item => item.status === "Izin").length;
+                const sakit = milikGuru.filter(item => item.status === "Sakit").length;
+                const total = hadir + izin + sakit;
 
-            tbodyPrintRingkasan.innerHTML += `
-                <tr>
-                    <td class="text-start fw-semibold">${guru}</td>
-                    <td>${hadir}</td>
-                    <td>${izin}</td>
-                    <td>${sakit}</td>
-                    <td class="fw-bold">${total}</td>
-                </tr>
-            `;
-        });
+                tbodyPrintRingkasan.innerHTML += `
+                    <tr>
+                        <td class="text-start fw-semibold">${guru}</td>
+                        <td>${hadir}</td>
+                        <td>${izin}</td>
+                        <td>${sakit}</td>
+                        <td class="fw-bold">${total}</td>
+                    </tr>
+                `;
+            });
+        }
 
         renderCekTanggalAdmin();
 
@@ -1796,8 +1747,7 @@
             app: "Absensi Guru Mengajar TPQ Al Muhajirin",
             exportedAt: new Date().toISOString(),
             attendance: getData(),
-            extraAccounts: getExtraAccounts(),
-            emailMap: getEmailMap()
+            accounts: getAccounts()
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const link = document.createElement("a");
@@ -1823,11 +1773,8 @@
                     return;
                 }
 
-                if (parsed.extraAccounts && typeof parsed.extraAccounts === "object") {
-                    saveExtraAccounts({ ...getExtraAccounts(), ...parsed.extraAccounts });
-                }
-                if (parsed.emailMap && typeof parsed.emailMap === "object") {
-                    saveEmailMap({ ...getEmailMap(), ...parsed.emailMap });
+                if (parsed.accounts && typeof parsed.accounts === "object") {
+                    saveAccounts({ ...getAccounts(), ...parsed.accounts });
                 }
 
                 const existing = getData();
